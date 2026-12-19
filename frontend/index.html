@@ -12,9 +12,9 @@
     .badge { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: #7f1d1d; color: #fca5a5; }
     .badge.online { background: #14532d; color: #86efac; }
     .btn { padding: 9px 16px; background: #eab308; color: #111; text-decoration: none; border-radius: 6px; font-weight: 700; border: 0; cursor: pointer; }
-    .hero { text-align: center; padding: 60px 20px 30px; }
+    .hero { text-align: center; padding: 60px 20px 20px; }
     .hero h1 { font-size: 38px; margin: 0 0 12px; color: #eab308; }
-    .hero p { color: #bbb; max-width: 600px; margin: 0 auto 24px; }
+    .hero p { color: #bbb; max-width: 600px; margin: 0 auto 20px; }
     .book-box { max-width: 420px; margin: 20px auto 60px; background: #151515; border: 1px solid #d4a017; border-radius: 10px; padding: 24px; }
     .book-box h2 { margin: 0 0 16px; color: #eab308; text-align: center; }
     input, select { width: 100%; box-sizing: border-box; padding: 10px; margin-bottom: 12px; border-radius: 6px; border: 1px solid #333; background: #222; color: #fff; }
@@ -32,13 +32,14 @@
 
   <section class="hero">
     <h1>Premium Car Service & Detailing</h1>
-    <p>Book your car service slot online and track your booking with our live cloud backend.</p>
+    <p>Book your car service slot online. Your booking goes straight to our live admin database.</p>
   </section>
 
   <section class="book-box">
     <h2>Book a Service Slot</h2>
     <form id="bookingForm">
-      <input type="text" id="custName" placeholder="Your Name" required />
+      <input type="text" id="custName" placeholder="Full Name" required />
+      <input type="tel" id="custPhone" placeholder="Mobile Number (e.g. 9876543210)" required />
       <input type="text" id="carModel" placeholder="Car Model (e.g. Maruti Dzire)" required />
       <select id="serviceType" required>
         <option value="Periodic Service">Periodic Service</option>
@@ -72,10 +73,11 @@
       e.preventDefault();
       const msg = document.getElementById("bookMsg");
       msg.style.color = "#eab308";
-      msg.textContent = "Submitting booking...";
+      msg.textContent = "Saving booking...";
 
       const payload = {
         customer_name: document.getElementById("custName").value.trim(),
+        phone: document.getElementById("custPhone").value.trim(),
         car_model: document.getElementById("carModel").value.trim(),
         service: document.getElementById("serviceType").value,
         status: "Pending"
@@ -87,13 +89,14 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
+        const data = await res.json();
         if (res.ok) {
           msg.style.color = "#22c55e";
-          msg.textContent = "Booking confirmed! Admin panel par live dikh jayegi.";
+          msg.textContent = `Booking #${data.id} confirmed!`;
           e.target.reset();
         } else {
           msg.style.color = "#f87171";
-          msg.textContent = "Booking failed. Please try again.";
+          msg.textContent = data.message || "Booking failed. Try again.";
         }
       } catch {
         msg.style.color = "#f87171";

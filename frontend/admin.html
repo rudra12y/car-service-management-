@@ -12,23 +12,26 @@
     .online { background: #14532d; color: #86efac; }
     .offline { background: #7f1d1d; color: #fca5a5; }
     .btn { padding: 8px 14px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 700; }
+    .btn-refresh { background: #333; color: #fff; }
     .btn-logout { background: #eab308; color: #111; }
     .btn-del { background: #ef4444; color: #fff; padding: 6px 12px; border: 0; border-radius: 5px; cursor: pointer; }
-    .stats { display: flex; gap: 16px; margin-bottom: 20px; }
-    .stat-card { background: #1a1a1a; border: 1px solid #2d2d2d; padding: 14px 20px; border-radius: 8px; }
+    .stats { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .stat-card { background: #1a1a1a; border: 1px solid #2d2d2d; padding: 14px 20px; border-radius: 8px; min-width: 140px; }
     .stat-card span { display: block; font-size: 12px; color: #aaa; }
     .stat-card strong { font-size: 22px; color: #eab308; }
     table { width: 100%; border-collapse: collapse; background: #1a1a1a; border-radius: 8px; overflow: hidden; }
     th, td { padding: 12px; border-bottom: 1px solid #2d2d2d; text-align: left; }
     th { background: #222; color: #eab308; }
+    select.status-sel { background: #222; color: #fff; border: 1px solid #444; padding: 5px 8px; border-radius: 5px; }
     .empty { text-align: center; padding: 24px; color: #888; }
   </style>
 </head>
 <body>
   <div class="top">
-    <h2>Automotiv Admin CMS</h2>
+    <h2>Automotiv Admin CMS (SQLite Live)</h2>
     <div class="actions">
       <span id="apiBadge" class="badge offline">Server Offline</span>
+      <button class="btn btn-refresh" onclick="loadBookings()">Refresh</button>
       <button class="btn btn-logout" onclick="logout()">Logout</button>
     </div>
   </div>
@@ -38,6 +41,14 @@
       <span>Total Bookings</span>
       <strong id="totalCount">0</strong>
     </div>
+    <div class="stat-card">
+      <span>Pending</span>
+      <strong id="pendingCount">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>Completed</span>
+      <strong id="completedCount">0</strong>
+    </div>
   </div>
 
   <table>
@@ -45,6 +56,7 @@
       <tr>
         <th>ID</th>
         <th>Customer</th>
+        <th>Phone</th>
         <th>Car Model</th>
         <th>Service</th>
         <th>Status</th>
@@ -52,12 +64,11 @@
       </tr>
     </thead>
     <tbody id="bookingsBody">
-      <tr><td colspan="6" class="empty">Loading bookings...</td></tr>
+      <tr><td colspan="7" class="empty">Loading bookings...</td></tr>
     </tbody>
   </table>
 
   <script>
-    // Admin guard
     const role = localStorage.getItem("role");
     const isAdmin = localStorage.getItem("automotiv_admin") === "1" || role === "admin";
     if (!isAdmin) {
@@ -84,33 +95,33 @@
 
     function updateStats() {
       document.getElementById("totalCount").textContent = allBookings.length;
+      document.getElementById("pendingCount").textContent = allBookings.filter(b => b.status === "Pending").length;
+      document.getElementById("completedCount").textContent = allBookings.filter(b => b.status === "Completed").length;
     }
 
     function renderTable() {
       const body = document.getElementById("bookingsBody");
       if (!allBookings.length) {
-        body.innerHTML = `<tr><td colspan="6" class="empty">No bookings yet.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="7" class="empty">No bookings yet.</td></tr>`;
         return;
       }
       body.innerHTML = allBookings.map(b => `
         <tr>
           <td>#${b.id}</td>
           <td>${b.customer_name || "-"}</td>
+          <td>${b.phone || "-"}</td>
           <td>${b.car_model || "-"}</td>
           <td>${b.service || "-"}</td>
-          <td>${b.status || "Pending"}</td>
+          <td>
+            <select class="status-sel" onchange="updateStatus(${b.id}, this.value)">
+              <option value="Pending" ${b.status === "Pending" ? "selected" : ""}>Pending</option>
+              <option value="In Progress" ${b.status === "In Progress" ? "selected" : ""}>In Progress</option>
+              <option value="Completed" ${b.status === "Completed" ? "selected" : ""}>Completed</option>
+            </select>
+          </td>
           <td><button class="btn-del" onclick="deleteBooking(${b.id})">Delete</button></td>
         </tr>
       `).join("");
-    }
-
-    async function checkApi() {
-      try {
-        const res = await fetch(`${BASE_HOST}/api/health`);
-        setBadge(res.ok);
-      } catch {
-        setBadge(false);
-      }
     }
 
     async function loadBookings() {
@@ -126,6 +137,22 @@
       }
     }
 
+    async function updateStatus(id, status) {
+      try {
+        const res = await fetch(`${API_URL}/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status })
+        });
+        if (!res.ok) throw new Error();
+        const item = allBookings.find(b => b.id === id);
+        if (item) item.status = status;
+        updateStats();
+      } catch {
+        alert("Status update failed.");
+      }
+    }
+
     async function deleteBooking(id) {
       if (!confirm(`Booking #${id} delete karna hai?`)) return;
       try {
@@ -135,11 +162,10 @@
         updateStats();
         renderTable();
       } catch {
-        alert("Delete failed. Backend DELETE route check karein.");
+        alert("Delete failed.");
       }
     }
 
-    checkApi();
     loadBookings();
   </script>
 </body>
