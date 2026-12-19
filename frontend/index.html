@@ -1,123 +1,608 @@
-<!-- Automotiv Live Booking Modal -->
-<div id="bookingModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center; padding:16px;">
-  <div style="background:#141414; border:1px solid #eab308; border-radius:12px; width:100%; max-width:420px; padding:24px; color:#fff; font-family:Arial,sans-serif; position:relative;">
-    <button type="button" onclick="closeBookingModal()" style="position:absolute; top:12px; right:14px; background:none; border:none; color:#aaa; font-size:22px; cursor:pointer;">&times;</button>
-    <h2 style="margin:0 0 16px; color:#eab308; text-align:center;">Book Your Service</h2>
-    <form id="modalBookingForm">
-      <input type="text" id="mCustName" placeholder="Full Name" required style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; border-radius:6px; border:1px solid #333; background:#222; color:#fff;" />
-      <input type="tel" id="mCustPhone" placeholder="Mobile Number" required style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; border-radius:6px; border:1px solid #333; background:#222; color:#fff;" />
-      <input type="text" id="mCarModel" placeholder="Car Model (e.g. Maruti Dzire)" required style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; border-radius:6px; border:1px solid #333; background:#222; color:#fff;" />
-      <select id="mService" required style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; border-radius:6px; border:1px solid #333; background:#222; color:#fff;">
-        <option value="Denting & Painting">Denting & Painting</option>
-        <option value="Paint Protection Film (PPF)">Paint Protection Film (PPF)</option>
-        <option value="Ceramic Coating">Ceramic Coating</option>
-        <option value="Interior Detailing">Interior Detailing</option>
-        <option value="Periodic Service">Periodic Service</option>
-        <option value="Custom Paint Job">Custom Paint Job</option>
-      </select>
-      <input type="date" id="mDate" required style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:14px; border-radius:6px; border:1px solid #333; background:#222; color:#fff;" />
-      <button type="submit" style="width:100%; padding:12px; border:0; border-radius:6px; background:#eab308; color:#111; font-weight:700; cursor:pointer; font-size:15px;">Confirm Booking</button>
-    </form>
-    <div id="mMsg" style="margin-top:10px; text-align:center; font-size:13px; min-height:18px;"></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automotiv - Car Detailing & Paint Protection, Bardoli</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0a0a0a;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 5%;
+      background: #111;
+      border-bottom: 1px solid #222;
+      font-size: 13px;
+      color: #bbb;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar-left { display: flex; gap: 18px; flex-wrap: wrap; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .status-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #7f1d1d;
+      background: #3b0f0f;
+      color: #fca5a5;
+    }
+    .status-badge.online {
+      border-color: #14532d;
+      background: #14532d;
+      color: #86efac;
+    }
+    .btn-login-top {
+      padding: 6px 14px;
+      background: #eab308;
+      color: #111;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 5%;
+      background: rgba(10, 10, 10, 0.96);
+      border-bottom: 1px solid #262626;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .logo span:first-child {
+      background: #eab308;
+      color: #111;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: 14px; font-weight: 600; color: #ddd; }
+    nav a:hover { color: #eab308; }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    .btn-gold { background: #eab308; color: #111; }
+    .btn-gold:hover { background: #facc15; }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid #444; }
+    .btn-outline:hover { border-color: #eab308; color: #eab308; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      gap: 36px;
+      padding: 64px 5%;
+      background: linear-gradient(90deg, #0a0a0a 55%, #111 100%);
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      line-height: 1.12;
+      font-weight: 900;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+    .hero h1 .gold { color: #eab308; }
+    .hero p { color: #bbb; margin-bottom: 26px; max-width: 540px; font-size: 15px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-img img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #2a2a2a;
+      display: block;
+      object-fit: cover;
+      max-height: 400px;
+    }
+
+    /* Sections */
+    section.pad { padding: 64px 5%; }
+    .section-title { text-align: center; margin-bottom: 38px; }
+    .section-title h2 { font-size: 32px; text-transform: uppercase; margin-bottom: 8px; }
+    .section-title h2 span { color: #eab308; }
+    .section-title p { color: #999; max-width: 600px; margin: 0 auto; font-size: 14px; }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+      background: #141414;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 36px;
+    }
+    .about-grid h2 { font-size: 28px; margin-bottom: 12px; }
+    .about-grid h2 span { color: #eab308; }
+    .about-grid p { color: #bbb; font-size: 15px; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat-box {
+      background: #1b1b1b;
+      border: 1px solid #2c2c2c;
+      padding: 18px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 26px; color: #eab308; }
+    .stat-box span { font-size: 12px; color: #aaa; }
+
+    /* Services */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: #141414;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.2s;
+    }
+    .card:hover { border-color: #eab308; transform: translateY(-4px); }
+    .card img { width: 100%; height: 180px; object-fit: cover; }
+    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .card-body h3 { color: #eab308; margin-bottom: 8px; font-size: 19px; }
+    .card-body p { color: #bbb; font-size: 14px; margin-bottom: 16px; flex: 1; }
+
+    /* Packages */
+    .pkg-card {
+      background: #141414;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 26px;
+      text-align: center;
+    }
+    .pkg-card.featured { border-color: #eab308; }
+    .pkg-card h3 { font-size: 22px; margin-bottom: 6px; color: #eab308; }
+    .pkg-price { font-size: 28px; font-weight: 800; margin-bottom: 14px; }
+    .pkg-card ul { list-style: none; margin-bottom: 20px; color: #bbb; font-size: 14px; }
+    .pkg-card ul li { padding: 6px 0; border-bottom: 1px solid #222; }
+
+    /* FAQ */
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: #141414;
+      border: 1px solid #262626;
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+    summary { cursor: pointer; font-weight: 700; color: #eab308; }
+    details p { margin-top: 8px; color: #bbb; font-size: 14px; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 26px 5%;
+      background: #111;
+      border-top: 1px solid #222;
+      color: #888;
+      font-size: 13px;
+    }
+
+    /* Booking Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #141414;
+      border: 1px solid #eab308;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: none;
+      color: #aaa;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .modal-box h2 { color: #eab308; text-align: center; margin-bottom: 16px; }
+    .modal-box input, .modal-box select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      background: #222;
+      color: #fff;
+      font-size: 14px;
+    }
+    #mMsg { margin-top: 10px; text-align: center; font-size: 13px; min-height: 18px; }
+
+    @media (max-width: 820px) {
+      .hero, .about-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <span>rudragoswamiqwe@gmail.com</span>
+      <span>7984651607</span>
+      <span>Damdod Road, Bardoli</span>
+    </div>
+    <div class="topbar-right">
+      <span id="serverBadge" class="status-badge">● Server Offline</span>
+      <a id="authBtn" class="btn-login-top" href="./login.html">Login / Sign Up</a>
+    </div>
   </div>
-</div>
 
-<script>
-  const BASE_HOST = "https://car-service-management.onrender.com";
+  <!-- Main Navbar -->
+  <header>
+    <a href="#home" class="logo"><span>AUTO</span><span>MOTIV</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn btn-gold" onclick="openBookingModal('Denting & Painting')">Book Slot</button>
+  </header>
 
-  async function updateServerStatus() {
-    try {
-      const res = await fetch(`${BASE_HOST}/api/health`);
-      if (res.ok) {
-        document.querySelectorAll("span, div, a, button").forEach(el => {
-          if (el.children.length === 0 && el.textContent.includes("Server Offline")) {
-            el.textContent = "● Server Online";
-            el.style.color = "#86efac";
-            el.style.borderColor = "#14532d";
-          }
-        });
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div>
+      <h1>
+        PAINT PROTECTION.<br />
+        <span class="gold">DETAILING.</span><br />
+        CUSTOM PAINT JOBS.<br />
+        ALL UNDER ONE ROOF.
+      </h1>
+      <p>
+        Trust our master technicians at Damdod Road, Bardoli to bring back showroom clarity,
+        mirror gloss, and long-term protection for your car.
+      </p>
+      <div class="hero-btns">
+        <button class="btn btn-gold" onclick="openBookingModal('Denting & Painting')">BOOK YOUR SLOT</button>
+        <a class="btn btn-outline" href="https://wa.me/917984651607" target="_blank" rel="noopener">WhatsApp Quote</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=80" alt="Luxury car detailing" />
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="pad">
+    <div class="about-grid">
+      <div>
+        <h2>AT <span>AUTOMOTIV</span>, WE DON'T JUST FIX CARS — WE BUILD TRUST.</h2>
+        <p>
+          From minor denting and scratch removal to full-body ceramic coating and PPF, every vehicle
+          gets inspected carefully, serviced with OEM-grade materials, and tracked live in our system.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-box"><strong>500+</strong><span>Cars Detailed</span></div>
+        <div class="stat-box"><strong>4.9★</strong><span>Customer Rating</span></div>
+        <div class="stat-box"><strong>5 Yr</strong><span>Coating Warranty</span></div>
+        <div class="stat-box"><strong>100%</strong><span>Live Slot Tracking</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="pad">
+    <div class="section-title">
+      <h2>OUR <span>SERVICES</span></h2>
+      <p>Click any service below — if you're not logged in, you'll be taken to Login/Sign Up and then right back to confirm your booking.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80" alt="Denting and Painting" />
+        <div class="card-body">
+          <h3>Denting & Painting</h3>
+          <p>Precision panel beating, computerized color matching, and dust-free booth paint finish.</p>
+          <button class="btn btn-gold" onclick="openBookingModal('Denting & Painting')">Book Denting & Painting</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=800&q=80" alt="Paint Protection Film" />
+        <div class="card-body">
+          <h3>Paint Protection Film (PPF)</h3>
+          <p>Self-healing TPU film to protect your car against stone chips, scratches, and UV damage.</p>
+          <button class="btn btn-gold" onclick="openBookingModal('Paint Protection Film (PPF)')">Book PPF</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80" alt="Ceramic Coating" />
+        <div class="card-body">
+          <h3>Ceramic Coating</h3>
+          <p>9H hydrophobic glass coating for deep mirror gloss and effortless dirt & water beading.</p>
+          <button class="btn btn-gold" onclick="openBookingModal('Ceramic Coating')">Book Ceramic Coating</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=800&q=80" alt="Interior Detailing" />
+        <div class="card-body">
+          <h3>Interior Detailing</h3>
+          <p>Deep steam cleaning, leather conditioning, odor elimination, and dashboard UV protection.</p>
+          <button class="btn btn-gold" onclick="openBookingModal('Interior Detailing')">Book Interior Detailing</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80" alt="Periodic Service" />
+        <div class="card-body">
+          <h3>Periodic Service</h3>
+          <p>Engine oil & filter change, brake inspection, coolant check, and complete 40-point checkup.</p>
+          <button class="btn btn-gold" onclick="openBookingModal('Periodic Service')">Book Periodic Service</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=80" alt="Custom Paint Job" />
+        <div class="card-body">
+          <h3>Custom Paint Job</h3>
+          <p>Full-body color transformation, dual-tone roofs, alloy painting, and matte/metallic finishes.</p>
+          <button class="btn btn-gold" onclick="openBookingModal('Custom Paint Job')">Book Custom Paint</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages Section -->
+  <section id="packages" class="pad">
+    <div class="section-title">
+      <h2>SERVICE <span>PACKAGES</span></h2>
+      <p>Transparent pricing designed for hatchbacks, sedans, and SUVs.</p>
+    </div>
+    <div class="cards">
+      <div class="pkg-card">
+        <h3>Silver Care</h3>
+        <div class="pkg-price">₹2,999</div>
+        <ul>
+          <li>Foam Wash & Decontamination</li>
+          <li>Interior Vacuum & Wipe</li>
+          <li>Exterior Wax Polish</li>
+          <li>Tyre & Trim Dressing</li>
+        </ul>
+        <button class="btn btn-outline" onclick="openBookingModal('Periodic Service')">Select Package</button>
+      </div>
+
+      <div class="pkg-card featured">
+        <h3>Gold Shield</h3>
+        <div class="pkg-price">₹14,999</div>
+        <ul>
+          <li>3-Stage Paint Correction</li>
+          <li>9H Ceramic Coating (3 Yr)</li>
+          <li>Deep Interior Detailing</li>
+          <li>Free 1st Maintenance Wash</li>
+        </ul>
+        <button class="btn btn-gold" onclick="openBookingModal('Ceramic Coating')">Select Package</button>
+      </div>
+
+      <div class="pkg-card">
+        <h3>Platinum PPF</h3>
+        <div class="pkg-price">₹49,999</div>
+        <ul>
+          <li>Full Front Self-Healing PPF</li>
+          <li>Full Body Gloss Enhancement</li>
+          <li>Hydrophobic Top Coat</li>
+          <li>5-Year Warranty Card</li>
+        </ul>
+        <button class="btn btn-outline" onclick="openBookingModal('Paint Protection Film (PPF)')">Select Package</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="pad">
+    <div class="section-title">
+      <h2>FREQUENTLY ASKED <span>QUESTIONS</span></h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>How do I book a service slot?</summary>
+        <p>Click any service or "Book Slot", log in or sign up, fill in your name, phone number, car model, service, and preferred date, then click Confirm Booking.</p>
+      </details>
+      <details>
+        <summary>Where is Automotiv located?</summary>
+        <p>Damdod Road, Bardoli, Gujarat. Call or WhatsApp us at 7984651607 for pickup/drop support.</p>
+      </details>
+      <details>
+        <summary>How long does Ceramic Coating or PPF take?</summary>
+        <p>Ceramic coating typically takes 2 days for proper curing, and PPF takes 2–3 days depending on your car size.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Automotiv Car Detailing & Service, Bardoli. All rights reserved.
+  </footer>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="modal-overlay">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeBookingModal()">&times;</button>
+      <h2>Book Your Service</h2>
+      <form id="modalBookingForm">
+        <input type="text" id="mCustName" placeholder="Full Name" required />
+        <input type="tel" id="mCustPhone" placeholder="Mobile Number (e.g. 9876543210)" required />
+        <input type="text" id="mCarModel" placeholder="Car Model (e.g. Maruti Dzire)" required />
+        <select id="mService" required>
+          <option value="Denting & Painting">Denting & Painting</option>
+          <option value="Paint Protection Film (PPF)">Paint Protection Film (PPF)</option>
+          <option value="Ceramic Coating">Ceramic Coating</option>
+          <option value="Interior Detailing">Interior Detailing</option>
+          <option value="Periodic Service">Periodic Service</option>
+          <option value="Custom Paint Job">Custom Paint Job</option>
+        </select>
+        <input type="date" id="mDate" required />
+        <button type="submit" class="btn btn-gold" style="width:100%;">Confirm Booking</button>
+      </form>
+      <div id="mMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    window.AUTOMOTIV_API = "https://car-service-management.onrender.com";
+
+    async function checkServerStatus() {
+      const badge = document.getElementById("serverBadge");
+      try {
+        const res = await fetch(window.AUTOMOTIV_API + "/api/health");
+        if (res.ok) {
+          badge.textContent = "● Server Online";
+          badge.classList.add("online");
+          return;
+        }
+      } catch (err) {
+        console.log("Server waking up:", err);
       }
-    } catch {}
-  }
-
-  function openBookingModal(serviceName) {
-    const userStr = localStorage.getItem("user");
-    if (!userStr) {
-      localStorage.setItem("pending_service", serviceName || "Denting & Painting");
-      window.location.href = "./login.html";
-      return;
+      badge.textContent = "● Server Offline";
+      badge.classList.remove("online");
     }
-    const user = JSON.parse(userStr);
-    document.getElementById("mCustName").value = user.name || "";
-    const sel = document.getElementById("mService");
-    if (serviceName) {
-      const match = [...sel.options].find(o => o.value.toLowerCase().includes(serviceName.toLowerCase()));
-      if (match) sel.value = match.value;
+
+    function updateAuthButton() {
+      const authBtn = document.getElementById("authBtn");
+      const userStr = localStorage.getItem("user");
+      if (userStr) {
+        try {
+          const user = JSON.parse(userStr);
+          authBtn.textContent = user.role === "admin" ? "Admin Panel" : `Hi, ${user.name || "User"} (Logout)`;
+          authBtn.href = user.role === "admin" ? "./admin.html" : "#";
+          if (user.role !== "admin") {
+            authBtn.onclick = (e) => {
+              e.preventDefault();
+              if (confirm("Logout karna hai?")) {
+                localStorage.removeItem("user");
+                localStorage.removeItem("role");
+                localStorage.removeItem("automotiv_admin");
+                window.location.reload();
+              }
+            };
+          }
+        } catch {}
+      }
     }
-    document.getElementById("mDate").valueAsDate = new Date();
-    document.getElementById("mMsg").textContent = "";
-    document.getElementById("bookingModal").style.display = "flex";
-  }
 
-  function closeBookingModal() {
-    document.getElementById("bookingModal").style.display = "none";
-  }
+    function openBookingModal(serviceName) {
+      const userStr = localStorage.getItem("user");
+      if (!userStr) {
+        localStorage.setItem("pending_service", serviceName || "Denting & Painting");
+        window.location.href = "./login.html";
+        return;
+      }
+      const user = JSON.parse(userStr);
+      document.getElementById("mCustName").value = user.name || "";
+      const sel = document.getElementById("mService");
+      if (serviceName) {
+        const match = [...sel.options].find(o => o.value.toLowerCase().includes(serviceName.toLowerCase()));
+        if (match) sel.value = match.value;
+      }
+      document.getElementById("mDate").valueAsDate = new Date();
+      document.getElementById("mMsg").textContent = "";
+      document.getElementById("bookingModal").style.display = "flex";
+    }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    updateServerStatus();
+    function closeBookingModal() {
+      document.getElementById("bookingModal").style.display = "none";
+    }
 
-    document.querySelectorAll("a, button").forEach(btn => {
-      const txt = btn.textContent.trim().toLowerCase();
-      if (txt.includes("book slot") || txt.includes("book your slot") || txt.includes("book now")) {
-        btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          openBookingModal("Denting & Painting");
-        });
+    document.addEventListener("DOMContentLoaded", () => {
+      checkServerStatus();
+      setTimeout(checkServerStatus, 5000);
+      updateAuthButton();
+
+      const params = new URLSearchParams(window.location.search);
+      const pending = localStorage.getItem("pending_service");
+      if ((params.get("openBooking") === "1" || pending) && localStorage.getItem("user")) {
+        localStorage.removeItem("pending_service");
+        openBookingModal(pending || "Denting & Painting");
       }
     });
 
-    const params = new URLSearchParams(window.location.search);
-    const pending = localStorage.getItem("pending_service");
-    if ((params.get("openBooking") === "1" || pending) && localStorage.getItem("user")) {
-      localStorage.removeItem("pending_service");
-      openBookingModal(pending || "Denting & Painting");
-    }
-  });
+    document.getElementById("modalBookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("mMsg");
+      msg.style.color = "#eab308";
+      msg.textContent = "Saving booking...";
 
-  document.getElementById("modalBookingForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const msg = document.getElementById("mMsg");
-    msg.style.color = "#eab308";
-    msg.textContent = "Saving booking...";
+      const payload = {
+        customer_name: document.getElementById("mCustName").value.trim(),
+        phone: document.getElementById("mCustPhone").value.trim(),
+        car_model: document.getElementById("mCarModel").value.trim(),
+        service: document.getElementById("mService").value,
+        booking_date: document.getElementById("mDate").value,
+        status: "Pending"
+      };
 
-    const payload = {
-      customer_name: document.getElementById("mCustName").value.trim(),
-      phone: document.getElementById("mCustPhone").value.trim(),
-      car_model: document.getElementById("mCarModel").value.trim(),
-      service: document.getElementById("mService").value,
-      booking_date: document.getElementById("mDate").value,
-      status: "Pending"
-    };
-
-    try {
-      const res = await fetch(`${BASE_HOST}/api/bookings`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (res.ok) {
-        msg.style.color = "#22c55e";
-        msg.textContent = `Booking #${data.id} confirmed!`;
-        e.target.reset();
-        setTimeout(closeBookingModal, 2000);
-      } else {
+      try {
+        const res = await fetch(window.AUTOMOTIV_API + "/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          msg.style.color = "#22c55e";
+          msg.textContent = `Booking #${data.id} confirmed! Admin panel mein save ho gaya.`;
+          e.target.reset();
+          setTimeout(closeBookingModal, 2000);
+        } else {
+          msg.style.color = "#f87171";
+          msg.textContent = data.message || "Booking failed.";
+        }
+      } catch {
         msg.style.color = "#f87171";
-        msg.textContent = data.message || "Booking failed.";
+        msg.textContent = "Server waking up! Wait 15s and try again.";
       }
-    } catch {
-      msg.style.color = "#f87171";
-      msg.textContent = "Server waking up! Wait 15s and try again.";
-    }
-  });
-</script>
+    });
+  </script>
+</body>
+</html>
