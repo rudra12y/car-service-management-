@@ -293,7 +293,6 @@
             });
         }
 
-        // Animated Before / After Video Loop (Canvas)
         const baCanvas = document.getElementById("baVideoCanvas");
         const baCtx = baCanvas ? baCanvas.getContext("2d") : null;
         const baLabel = document.getElementById("baPhaseLabel");
@@ -314,15 +313,9 @@
             ctx.fillRect(-460, 58, 920, 130);
 
             ctx.beginPath();
-            ctx.moveTo(-290, 52);
-            ctx.lineTo(-285, 6);
-            ctx.lineTo(-210, -14);
-            ctx.lineTo(-125, -92);
-            ctx.lineTo(85, -92);
-            ctx.lineTo(185, -18);
-            ctx.lineTo(285, 2);
-            ctx.lineTo(295, 52);
-            ctx.closePath();
+            ctx.moveTo(-290, 52); ctx.lineTo(-285, 6); ctx.lineTo(-210, -14);
+            ctx.lineTo(-125, -92); ctx.lineTo(85, -92); ctx.lineTo(185, -18);
+            ctx.lineTo(285, 2); ctx.lineTo(295, 52); ctx.closePath();
 
             const bodyGrad = ctx.createLinearGradient(0, -100, 0, 60);
             if (isGloss) {
@@ -333,8 +326,7 @@
                 bodyGrad.addColorStop(0, "#3a3a3a");
                 bodyGrad.addColorStop(1, "#222222");
             }
-            ctx.fillStyle = bodyGrad;
-            ctx.fill();
+            ctx.fillStyle = bodyGrad; ctx.fill();
 
             ctx.fillStyle = isGloss ? "#0b0e14" : "#2c2c2c";
             ctx.beginPath();
@@ -346,23 +338,16 @@
             ctx.closePath(); ctx.fill();
 
             [-175, 178].forEach((wx) => {
-                ctx.beginPath();
-                ctx.arc(wx, 54, 48, 0, Math.PI * 2);
-                ctx.fillStyle = "#090909";
-                ctx.fill();
-                ctx.lineWidth = 4;
-                ctx.strokeStyle = isGloss ? "#f5b800" : "#555";
-                ctx.stroke();
+                ctx.beginPath(); ctx.arc(wx, 54, 48, 0, Math.PI * 2);
+                ctx.fillStyle = "#090909"; ctx.fill();
+                ctx.lineWidth = 4; ctx.strokeStyle = isGloss ? "#f5b800" : "#555"; ctx.stroke();
 
-                ctx.beginPath();
-                ctx.arc(wx, 54, 22, 0, Math.PI * 2);
-                ctx.fillStyle = isGloss ? "#d4d8de" : "#444";
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(wx, 54, 22, 0, Math.PI * 2);
+                ctx.fillStyle = isGloss ? "#d4d8de" : "#444"; ctx.fill();
             });
 
             if (!isGloss) {
-                ctx.strokeStyle = "rgba(220,220,220,0.45)";
-                ctx.lineWidth = 2;
+                ctx.strokeStyle = "rgba(220,220,220,0.45)"; ctx.lineWidth = 2;
                 [[-220, 12, -140, 28], [-90, -52, 20, -34], [60, 10, 160, 32]].forEach(([x1, y1, x2, y2]) => {
                     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
                 });
@@ -375,8 +360,7 @@
             const elapsed = baPlaying ? (now - baStart) + baPausedOffset : baPausedOffset;
             const t = (elapsed % 6000) / 6000;
             const wipeX = (0.5 - 0.45 * Math.cos(t * Math.PI * 2)) * baCanvas.width;
-            const w = baCanvas.width;
-            const h = baCanvas.height;
+            const w = baCanvas.width; const h = baCanvas.height;
 
             baCtx.clearRect(0, 0, w, h);
 

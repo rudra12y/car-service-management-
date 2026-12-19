@@ -29,7 +29,9 @@
     </div>
     <a href="index.html" style="color:#888; font-size:12px; margin-top:15px; text-decoration:none;">← Back to Home</a>
     <script>
-        const API_BASE = "http://127.0.0.1:5000/api";
+        const API_BASE = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
+            ? "http://127.0.0.1:5000/api"
+            : "https://car-service-management-backend.onrender.com/api";
         function sw(m) {
             document.getElementById('lForm').style.display = m==='l'?'block':'none';
             document.getElementById('sForm').style.display = m==='s'?'block':'none';
@@ -38,22 +40,26 @@
         }
         document.getElementById("sForm").addEventListener("submit", async (e) => {
             e.preventDefault();
-            const res = await fetch(`${API_BASE}/signup`, {
-                method: "POST", headers: {"Content-Type":"application/json"},
-                body: JSON.stringify({ full_name: rName.value, email: rEmail.value, phone: rPhone.value, password: rPass.value })
-            });
-            const d = await res.json();
-            if (res.ok) { alert("Account created! Now Log In."); sw('l'); } else { alert(d.error); }
+            try {
+                const res = await fetch(`${API_BASE}/signup`, {
+                    method: "POST", headers: {"Content-Type":"application/json"},
+                    body: JSON.stringify({ full_name: rName.value, email: rEmail.value, phone: rPhone.value, password: rPass.value })
+                });
+                const d = await res.json();
+                if (res.ok) { alert("Account created! Now Log In."); sw('l'); } else { alert(d.error); }
+            } catch { alert("Server waking up! Wait 15s and try again."); }
         });
         document.getElementById("lForm").addEventListener("submit", async (e) => {
             e.preventDefault();
-            const res = await fetch(`${API_BASE}/login`, {
-                method: "POST", headers: {"Content-Type":"application/json"},
-                body: JSON.stringify({ email: lEmail.value, password: lPass.value })
-            });
-            const d = await res.json();
-            if (res.ok) { localStorage.setItem("studioUser", JSON.stringify(d.user)); window.location.href = d.user.role==="admin"?"admin.html":"index.html"; }
-            else { alert(d.error); }
+            try {
+                const res = await fetch(`${API_BASE}/login`, {
+                    method: "POST", headers: {"Content-Type":"application/json"},
+                    body: JSON.stringify({ email: lEmail.value, password: lPass.value })
+                });
+                const d = await res.json();
+                if (res.ok) { localStorage.setItem("studioUser", JSON.stringify(d.user)); window.location.href = d.user.role==="admin"?"admin.html":"index.html"; }
+                else { alert(d.error); }
+            } catch { alert("Server waking up! Wait 15s and try again."); }
         });
     </script>
 </body>

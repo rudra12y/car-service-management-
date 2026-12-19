@@ -116,6 +116,13 @@ h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; text-transform: upperc
 .status-offline .status-dot { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
 .status-waking .status-dot { background: #f5b800; }
 
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin: 20px 0; }
+.admin-stat-box { background: #111; border: 1px solid #262626; border-radius: 8px; padding: 18px; }
+.admin-stat-box p { font-size: 12px; color: #aaa; margin-bottom: 6px; }
+.admin-stat-box h3 { font-size: 32px; color: #f5b800; }
+.admin-controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 15px; }
+.admin-controls .input-dark { margin-bottom: 0; max-width: 280px; }
+
 .footer { background: #080808; padding: 45px 5% 30px; }
 .footer-grid { max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
 .footer h4 { color: #f5b800; margin-bottom: 12px; }
