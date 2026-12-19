@@ -93,9 +93,13 @@
             email: data.email || email,
             role: data.role
           }));
-          window.location.href = (data.role === "admin" || email.toLowerCase() === "admin@garage.com")
-            ? "./admin.html"
-            : "./index.html";
+
+          if (data.role === "admin" || email.toLowerCase() === "admin@garage.com") {
+            window.location.href = "./admin.html";
+          } else {
+            const pending = localStorage.getItem("pending_service");
+            window.location.href = pending ? "./index.html?openBooking=1" : "./index.html";
+          }
         } else {
           statusMsg.style.color = "#f87171";
           statusMsg.textContent = data.message || "Invalid credentials.";

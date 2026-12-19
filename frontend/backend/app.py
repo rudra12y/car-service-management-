@@ -35,6 +35,7 @@ def init_db():
                 phone TEXT DEFAULT '',
                 car_model TEXT NOT NULL,
                 service TEXT NOT NULL,
+                booking_date TEXT DEFAULT '',
                 status TEXT DEFAULT 'Pending',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
@@ -114,6 +115,7 @@ def create_booking():
     phone = (data.get("phone") or "").strip()
     car_model = (data.get("car_model") or "").strip()
     service = (data.get("service") or "").strip()
+    booking_date = (data.get("booking_date") or "").strip()
     status = data.get("status") or "Pending"
 
     if not customer_name or not car_model or not service:
@@ -121,8 +123,8 @@ def create_booking():
 
     with get_db() as conn:
         cur = conn.execute(
-            "INSERT INTO bookings (customer_name, phone, car_model, service, status) VALUES (?, ?, ?, ?, ?)",
-            (customer_name, phone, car_model, service, status),
+            "INSERT INTO bookings (customer_name, phone, car_model, service, booking_date, status) VALUES (?, ?, ?, ?, ?, ?)",
+            (customer_name, phone, car_model, service, booking_date, status),
         )
         conn.commit()
         new_id = cur.lastrowid
@@ -133,6 +135,7 @@ def create_booking():
         "phone": phone,
         "car_model": car_model,
         "service": service,
+        "booking_date": booking_date,
         "status": status,
     }), 201
 
