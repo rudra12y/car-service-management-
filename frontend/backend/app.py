@@ -15,8 +15,8 @@ def get_db():
 
 def init_db():
     conn = get_db()
-    cursor = conn.cursor()
-    cursor.execute("""
+    c = conn.cursor()
+    c.execute("""
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             full_name TEXT NOT NULL,
@@ -26,7 +26,7 @@ def init_db():
             role TEXT DEFAULT 'customer'
         )
     """)
-    cursor.execute("""
+    c.execute("""
         CREATE TABLE IF NOT EXISTS bookings (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             customer_name TEXT NOT NULL,
@@ -38,10 +38,9 @@ def init_db():
             status TEXT DEFAULT 'Pending'
         )
     """)
-    # Default Admin Account
-    cursor.execute("SELECT * FROM users WHERE email = ?", ("admin@garage.com",))
-    if not cursor.fetchone():
-        cursor.execute(
+    c.execute("SELECT * FROM users WHERE email = ?", ("admin@garage.com",))
+    if not c.fetchone():
+        c.execute(
             "INSERT INTO users (full_name, email, phone, password, role) VALUES (?, ?, ?, ?, ?)",
             ("Studio Admin", "admin@garage.com", "7984651607", "admin123", "admin")
         )

@@ -8,24 +8,20 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 <body>
-
-    <!-- Top Utility Bar -->
     <div class="top-bar">
         <div class="top-contact">
             <span>✉ rudragoswamiqwe@gmail.com</span>
             <span>📞 7984651607</span>
         </div>
         <div class="top-actions" id="topAuthArea">
-            <a href="#collab" class="btn-outline-sm">Collab</a>
             <a href="login.html" class="btn-yellow-sm">Login / Sign Up</a>
         </div>
     </div>
 
-    <!-- Main Sticky Navbar -->
     <nav class="navbar">
         <a href="index.html" class="logo"><span>AUTO</span>MOTIV</a>
         <ul class="nav-menu">
-            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="index.html">Home</a></li>
             <li><a href="#about">About Us</a></li>
             <li>
                 <a href="#services">Services ▾</a>
@@ -36,7 +32,10 @@
                     <a href="javascript:void(0)" onclick="openBooking('Full Body Painting')">Full Body Painting</a>
                     <a href="javascript:void(0)" onclick="openBooking('Insurance / Accidental Repair')">Insurance / Accidental Repair</a>
                     <a href="javascript:void(0)" onclick="openBooking('Sound Damping')">Sound Damping</a>
+                    <a href="javascript:void(0)" onclick="openBooking('Safety Glazing Film')">Safety Glazing Film</a>
+                    <a href="javascript:void(0)" onclick="openBooking('Sunroof Protection Film')">Sunroof Protection Film</a>
                     <a href="javascript:void(0)" onclick="openBooking('Vinyl Wrap')">Vinyl Wrap</a>
+                    <a href="javascript:void(0)" onclick="openBooking('Miscellaneous')">Miscellaneous</a>
                 </div>
             </li>
             <li><a href="#gallery">Our Gallery</a></li>
@@ -45,154 +44,75 @@
         <button class="btn-yellow" onclick="openBooking('General Service Enquiry')">Service Enquiry</button>
     </nav>
 
-    <!-- Hero Banner -->
     <section class="hero-split">
         <div class="hero-left" data-aos="fade-right">
-            <h1>
-                PAINT PROTECTION.<br>
-                <span>DETAILING.</span><br>
-                CUSTOM PAINT JOBS.<br>
-                ALL UNDER ONE ROOF.
-            </h1>
+            <h1>PAINT PROTECTION.<br><span>DETAILING.</span><br>CUSTOM PAINT JOBS.<br>ALL UNDER ONE ROOF.</h1>
             <p>Trust our master technicians at Damdod Road, Bardoli to bring back the showroom beauty and mirror gloss your car deserves.</p>
             <button class="btn-yellow" onclick="document.getElementById('services').scrollIntoView()">BOOK YOUR SLOT</button>
         </div>
         <div class="hero-right" data-aos="fade-left">
-            <img src="https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Car Detailing Polishing">
+            <img src="https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Detailing">
         </div>
     </section>
 
-    <!-- Trust & What We Do Section -->
     <section class="section-pad" id="about">
         <div class="trust-banner" data-aos="fade-up">
             <h2>AT AUTOMOTIV, WE DON'T JUST FIX CARS –<br><span class="yellow-text">WE BUILD TRUST</span></h2>
-            <div class="logo" style="font-size: 38px;"><span>AUTO</span>MOTIV</div>
+            <div class="logo" style="font-size:38px;"><span>AUTO</span>MOTIV</div>
         </div>
         <div class="what-we-do" data-aos="fade-up">
             <h3>WHAT WE DO</h3>
-            <p>We provide expert paint correction, self-healing paint protection film (PPF), and ceramic detailing services to enhance your car's appearance and protect its factory finish. Our body shop handles repairs for dents and scratches, while customisation options like custom colours and acoustic damping add a personalised touch.</p>
+            <p>We provide expert paint correction, self-healing paint protection film (PPF), and ceramic detailing services at Damdod Road, Bardoli.</p>
         </div>
     </section>
 
-    <!-- Choose From A Range Of Premium Services -->
-    <section class="section-pad" id="services" style="padding-top: 10px;">
+    <section class="section-pad" id="services" style="padding-top:10px;">
         <h2 class="sec-heading" data-aos="fade-right">CHOOSE FROM A RANGE OF <span class="yellow-text">PREMIUM SERVICES</span></h2>
-        
         <div class="services-grid">
-            <!-- 1. Paint Protection Film -->
             <div class="srv-card" data-aos="fade-up" onclick="openBooking('Paint Protection Film')">
-                <div class="srv-img-box">
-                    <img src="https://images.pexels.com/photos/6872148/pexels-photo-6872148.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Paint Protection Film">
-                </div>
-                <div class="srv-title">
-                    <h4>Paint Protection Film</h4>
-                    <span class="srv-arrow">↗</span>
-                </div>
+                <div class="srv-img-box"><img src="https://images.pexels.com/photos/6872148/pexels-photo-6872148.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Paint Protection Film"></div>
+                <div class="srv-title"><h4>Paint Protection Film</h4><span class="srv-arrow">↗</span></div>
             </div>
-
-            <!-- 2. Ceramic & Graphene Coating -->
-            <div class="srv-card" data-aos="fade-up" data-aos-delay="50" onclick="openBooking('Ceramic & Graphene Coating')">
-                <div class="srv-img-box">
-                    <img src="https://images.pexels.com/photos/6872572/pexels-photo-6872572.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Ceramic & Graphene Coating">
-                </div>
-                <div class="srv-title">
-                    <h4>Ceramic & Graphene Coating</h4>
-                    <span class="srv-arrow">↗</span>
-                </div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Ceramic & Graphene Coating')">
+                <div class="srv-img-box"><img src="https://images.pexels.com/photos/6872572/pexels-photo-6872572.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Ceramic & Graphene Coating"></div>
+                <div class="srv-title"><h4>Ceramic & Graphene Coating</h4><span class="srv-arrow">↗</span></div>
             </div>
-
-            <!-- 3. Panel Painting -->
-            <div class="srv-card" data-aos="fade-up" data-aos-delay="100" onclick="openBooking('Panel Painting')">
-                <div class="srv-img-box">
-                    <img src="https://images.pexels.com/photos/8986118/pexels-photo-8986118.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Panel Painting">
-                </div>
-                <div class="srv-title">
-                    <h4>Panel Painting</h4>
-                    <span class="srv-arrow">↗</span>
-                </div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Panel Painting')">
+                <div class="srv-img-box"><img src="https://images.pexels.com/photos/8986118/pexels-photo-8986118.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Panel Painting"></div>
+                <div class="srv-title"><h4>Panel Painting</h4><span class="srv-arrow">↗</span></div>
             </div>
-
-            <!-- 4. Full Body Painting -->
-            <div class="srv-card" data-aos="fade-up" data-aos-delay="150" onclick="openBooking('Full Body Painting')">
-                <div class="srv-img-box">
-                    <img src="https://images.pexels.com/photos/8986070/pexels-photo-8986070.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Full Body Painting">
-                </div>
-                <div class="srv-title">
-                    <h4>Full Body Painting</h4>
-                    <span class="srv-arrow">↗</span>
-                </div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Full Body Painting')">
+                <div class="srv-img-box"><img src="https://images.pexels.com/photos/8986070/pexels-photo-8986070.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Full Body Painting"></div>
+                <div class="srv-title"><h4>Full Body Painting</h4><span class="srv-arrow">↗</span></div>
             </div>
-
-            <!-- 5. Insurance / Accidental Repair -->
-            <div class="srv-card" data-aos="fade-up" data-aos-delay="200" onclick="openBooking('Insurance / Accidental Repair')">
-                <div class="srv-img-box">
-                    <img src="https://images.pexels.com/photos/4489749/pexels-photo-4489749.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Insurance / Accidental Repair">
-                </div>
-                <div class="srv-title">
-                    <h4>Insurance / Accidental Repair</h4>
-                    <span class="srv-arrow">↗</span>
-                </div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Insurance / Accidental Repair')">
+                <div class="srv-img-box"><img src="https://images.pexels.com/photos/4489749/pexels-photo-4489749.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Insurance / Accidental Repair"></div>
+                <div class="srv-title"><h4>Insurance / Accidental Repair</h4><span class="srv-arrow">↗</span></div>
             </div>
-
-            <!-- 6. Sound Damping -->
             <div class="srv-card" data-aos="fade-up" onclick="openBooking('Sound Damping')">
-                <div class="srv-img-box">
-                    <img src="https://images.pexels.com/photos/4489794/pexels-photo-4489794.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sound Damping">
-                </div>
-                <div class="srv-title">
-                    <h4>Sound Damping</h4>
-                    <span class="srv-arrow">↗</span>
-                </div>
+                <div class="srv-img-box"><img src="https://images.pexels.com/photos/4489794/pexels-photo-4489794.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sound Damping"></div>
+                <div class="srv-title"><h4>Sound Damping</h4><span class="srv-arrow">↗</span></div>
             </div>
-
-            <!-- 7. Safety Glazing Film -->
-            <div class="srv-card" data-aos="fade-up" data-aos-delay="50" onclick="openBooking('Safety Glazing Film')">
-                <div class="srv-img-box">
-                    <img src="https://images.pexels.com/photos/6872601/pexels-photo-6872601.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Safety Glazing Film">
-                </div>
-                <div class="srv-title">
-                    <h4>Safety Glazing Film</h4>
-                    <span class="srv-arrow">↗</span>
-                </div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Safety Glazing Film')">
+                <div class="srv-img-box"><img src="https://images.pexels.com/photos/6872601/pexels-photo-6872601.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Safety Glazing Film"></div>
+                <div class="srv-title"><h4>Safety Glazing Film</h4><span class="srv-arrow">↗</span></div>
             </div>
-
-            <!-- 8. Sunroof Protection Film -->
-            <div class="srv-card" data-aos="fade-up" data-aos-delay="100" onclick="openBooking('Sunroof Protection Film')">
-                <div class="srv-img-box">
-                    <img src="https://images.pexels.com/photos/6872164/pexels-photo-6872164.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sunroof Protection Film">
-                </div>
-                <div class="srv-title">
-                    <h4>Sunroof Protection Film</h4>
-                    <span class="srv-arrow">↗</span>
-                </div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Sunroof Protection Film')">
+                <div class="srv-img-box"><img src="https://images.pexels.com/photos/6872164/pexels-photo-6872164.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sunroof Protection Film"></div>
+                <div class="srv-title"><h4>Sunroof Protection Film</h4><span class="srv-arrow">↗</span></div>
             </div>
-
-            <!-- 9. Vinyl Wrap -->
-            <div class="srv-card" data-aos="fade-up" data-aos-delay="150" onclick="openBooking('Vinyl Wrap')">
-                <div class="srv-img-box">
-                    <img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Vinyl Wrap">
-                </div>
-                <div class="srv-title">
-                    <h4>Vinyl Wrap</h4>
-                    <span class="srv-arrow">↗</span>
-                </div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Vinyl Wrap')">
+                <div class="srv-img-box"><img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Vinyl Wrap"></div>
+                <div class="srv-title"><h4>Vinyl Wrap</h4><span class="srv-arrow">↗</span></div>
             </div>
-
-            <!-- 10. Miscellaneous -->
-            <div class="srv-card" data-aos="fade-up" data-aos-delay="200" onclick="openBooking('Miscellaneous')">
-                <div class="srv-img-box">
-                    <img src="https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Miscellaneous">
-                </div>
-                <div class="srv-title">
-                    <h4>Miscellaneous</h4>
-                    <span class="srv-arrow">↗</span>
-                </div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Miscellaneous')">
+                <div class="srv-img-box"><img src="https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Miscellaneous"></div>
+                <div class="srv-title"><h4>Miscellaneous</h4><span class="srv-arrow">↗</span></div>
             </div>
         </div>
     </section>
 
-    <!-- Updated Stats & Social Media Reach Counters -->
-    <section class="section-pad" style="padding-top: 10px;">
+    <section class="section-pad" style="padding-top:10px;">
         <div class="stats-social-grid" data-aos="fade-up">
             <div class="stats-boxes">
                 <div class="stat-card"><h3>1,000+</h3><p>Happy Customers</p></div>
@@ -208,83 +128,37 @@
         </div>
     </section>
 
-    <!-- Our Gallery -->
-    <section class="section-pad" id="gallery" style="padding-top: 10px;">
-        <h2 class="sec-heading" data-aos="fade-right">OUR <span class="yellow-text">GALLERY</span></h2>
-        <div class="gallery-grid" data-aos="fade-up">
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Studio Work 1"></div>
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/8986118/pexels-photo-8986118.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Studio Work 2"></div>
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/4489702/pexels-photo-4489702.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Studio Work 3"></div>
+    <section class="section-pad" id="gallery" style="padding-top:10px;">
+        <h2 class="sec-heading">OUR <span class="yellow-text">GALLERY</span></h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gallery 1"></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/8986118/pexels-photo-8986118.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gallery 2"></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/4489702/pexels-photo-4489702.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gallery 3"></div>
         </div>
     </section>
 
-    <!-- 4-Step Contact Process -->
-    <section class="section-pad" id="process" style="padding-top: 10px;">
-        <h2 class="sec-heading" data-aos="fade-right">CONTACT <span class="yellow-text">PROCESS</span></h2>
-        <div class="process-grid" data-aos="fade-up">
-            <div class="process-card">
-                <div class="step-circle">1</div>
-                <h4>1. Share Your Requirements</h4>
-                <p>Reach us through the service booking form & tell us what you are looking for. Make sure you check the filled details.</p>
-            </div>
-            <div class="process-card">
-                <div class="step-circle">2</div>
-                <h4>2. Schedule A Consultation</h4>
-                <p>If needed, you might have to bring your car in for a physical inspection at our Bardoli studio. If not, you shall receive a detailed estimate.</p>
-            </div>
-            <div class="process-card">
-                <div class="step-circle">3</div>
-                <h4>3. Book An Appointment</h4>
-                <p>Wish to proceed ahead? Then select your preferred date and lock the earliest available studio slot.</p>
-            </div>
-            <div class="process-card">
-                <div class="step-circle">4</div>
-                <h4>4. Bring Your Car In For Work</h4>
-                <p>Your appointment date has arrived! Simply walk in with your car at Damdod Road, Bardoli and our team takes care of the rest.</p>
-            </div>
+    <section class="section-pad" id="process" style="padding-top:10px;">
+        <h2 class="sec-heading">CONTACT <span class="yellow-text">PROCESS</span></h2>
+        <div class="process-grid">
+            <div class="process-card"><div class="step-circle">1</div><h4>1. Share Requirements</h4><p>Select your desired detailing or paint package online.</p></div>
+            <div class="process-card"><div class="step-circle">2</div><h4>2. Schedule Consultation</h4><p>Get an exact estimate from our Bardoli studio experts.</p></div>
+            <div class="process-card"><div class="step-circle">3</div><h4>3. Book Appointment</h4><p>Lock your preferred date and time slot.</p></div>
+            <div class="process-card"><div class="step-circle">4</div><h4>4. Visit Studio</h4><p>Bring your car to Damdod Road, Bardoli for transformation.</p></div>
         </div>
     </section>
 
-    <!-- Want To Collab With Us? -->
-    <section class="section-pad" id="collab" style="padding-top: 10px;">
-        <div class="collab-section" data-aos="fade-up">
-            <div>
-                <h2 class="sec-heading" style="margin-bottom: 15px;">WANT TO <span class="yellow-text">COLLAB</span> WITH US?</h2>
-                <p style="color:#999; font-size:13px; line-height:1.7;">Partner with our detailing & customisation studio in Bardoli for franchise enquiries, brand sponsorships, or fleet maintenance.</p>
-            </div>
-            <form onsubmit="event.preventDefault(); alert('Thank you! Our studio team will contact you shortly.'); this.reset();">
-                <div class="collab-form-grid">
-                    <input type="text" class="input-dark" placeholder="Full Name*" required>
-                    <input type="email" class="input-dark" placeholder="Email ID*" required>
-                    <input type="tel" class="input-dark" placeholder="Phone Number*" required>
-                    <input type="text" class="input-dark" placeholder="City*" required>
-                </div>
-                <textarea class="input-dark" rows="3" placeholder="Message*" style="margin-top: 15px;" required></textarea>
-                <button type="submit" class="btn-yellow" style="margin-top: 15px;">SUBMIT</button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Updated Studio Footer -->
     <footer class="footer">
         <div class="footer-grid">
             <div>
-                <div class="logo" style="margin-bottom: 12px;"><span>AUTO</span>MOTIV</div>
-                <p><strong>AUTOMOTIV STUDIO</strong><br>Damdod Road, Bardoli, Gujarat, India.</p>
+                <div class="logo"><span>AUTO</span>MOTIV</div>
+                <p>Damdod Road, Bardoli, Gujarat, India.</p>
             </div>
             <div>
                 <h4>Quick Links</h4>
                 <a href="index.html">Home</a>
-                <a href="#about">About Us</a>
                 <a href="#services">Services</a>
+                <a href="#gallery">Our Gallery</a>
                 <a href="login.html">Customer / Admin Login</a>
-            </div>
-            <div>
-                <h4>Services</h4>
-                <a href="#services">Paint Protection Film</a>
-                <a href="#services">Ceramic & Graphene Coating</a>
-                <a href="#services">Full Body Painting</a>
-                <a href="#services">Sound Damping</a>
             </div>
             <div>
                 <h4>Contact Us</h4>
@@ -293,51 +167,37 @@
                 <p>📍 Damdod Road, Bardoli</p>
             </div>
         </div>
-        <p style="text-align:center; color:#666; font-size:12px; margin-top:25px;">Copyright © 2026 Automotiv Studio Bardoli. All rights reserved.</p>
     </footer>
 
-    <!-- Service Booking Modal -->
     <div class="modal-overlay" id="bookingModal">
         <div class="cms-box">
             <span class="close-modal" onclick="closeBooking()">&times;</span>
-            <h2 id="modalServiceTitle" style="color: #f5b800; font-size: 28px; margin-bottom: 5px;">BOOK SERVICE</h2>
-            <p style="color: #888; font-size: 12px; margin-bottom: 20px;">Fill details to lock your studio appointment</p>
-
+            <h2 id="modalServiceTitle" style="color:#f5b800; font-size:26px; margin-bottom:15px;">BOOK SERVICE</h2>
             <form id="bookingForm">
                 <input type="hidden" id="serviceInput">
-                <div style="margin-bottom: 12px;">
-                    <input type="text" id="custName" class="input-dark" placeholder="Customer Full Name" required>
-                </div>
-                <div style="margin-bottom: 12px;">
-                    <input type="tel" id="custPhone" class="input-dark" pattern="[0-9]{10}" placeholder="10 Digit Mobile Number" required>
-                </div>
-                <div style="margin-bottom: 12px;">
-                    <input type="text" id="carModel" class="input-dark" placeholder="Car Make & Model (e.g. Creta, Fortuner)" required>
-                </div>
-                <div style="margin-bottom: 16px;">
-                    <input type="date" id="serviceDate" class="input-dark" required>
-                </div>
-                <button type="submit" id="confirmBtn" class="btn-yellow" style="width: 100%;">CONFIRM APPOINTMENT</button>
+                <input type="text" id="custName" class="input-dark" placeholder="Customer Name" required>
+                <input type="tel" id="custPhone" class="input-dark" pattern="[0-9]{10}" placeholder="10 Digit Phone" required>
+                <input type="text" id="carModel" class="input-dark" placeholder="Car Model (e.g. Creta, Swift)" required>
+                <input type="date" id="serviceDate" class="input-dark" required>
+                <button type="submit" id="confirmBtn" class="btn-yellow" style="width:100%;">CONFIRM APPOINTMENT</button>
             </form>
         </div>
     </div>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ duration: 650, once: true });
+        AOS.init({ duration: 600, once: true });
 
         const API_URL = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
             ? "http://127.0.0.1:5000/api/bookings"
             : "https://car-service-management-backend.onrender.com/api/bookings";
 
         const currentUser = JSON.parse(localStorage.getItem("studioUser"));
-
         if (currentUser) {
-            document.getElementById("topAuthArea").innerHTML = `
-                <span style="color:#f5b800; font-weight:700;">Hi, ${currentUser.full_name}</span>
-                ${currentUser.role === 'admin' ? '<a href="admin.html" class="btn-outline-sm">Admin CMS</a>' : ''}
-                <a href="javascript:void(0)" onclick="logout()" class="btn-yellow-sm">Logout</a>
-            `;
+            document.getElementById("topAuthArea").innerHTML =
+                `<span style="color:#f5b800;font-weight:700;">Hi, ${currentUser.full_name}</span> ` +
+                `${currentUser.role === 'admin' ? '<a href="admin.html" class="btn-outline-sm">Admin CMS</a>' : ''} ` +
+                `<a href="#" onclick="logout()" class="btn-yellow-sm">Logout</a>`;
         }
 
         function logout() {
@@ -345,14 +205,14 @@
             window.location.href = "login.html";
         }
 
-        function openBooking(serviceName) {
+        function openBooking(s) {
             if (!currentUser) {
-                alert("Please Login or Sign Up first to book a service!");
+                alert("Please Login or Sign Up first!");
                 window.location.href = "login.html";
                 return;
             }
-            document.getElementById("serviceInput").value = serviceName;
-            document.getElementById("modalServiceTitle").innerText = serviceName;
+            document.getElementById("serviceInput").value = s;
+            document.getElementById("modalServiceTitle").innerText = s;
             document.getElementById("custName").value = currentUser.full_name;
             document.getElementById("custPhone").value = currentUser.phone;
             document.getElementById("bookingModal").classList.add("active");
@@ -367,31 +227,28 @@
             const btn = document.getElementById("confirmBtn");
             btn.innerText = "BOOKING...";
             btn.disabled = true;
-
-            const payload = {
-                customer_name: document.getElementById("custName").value,
-                email: currentUser ? currentUser.email : "",
-                phone: document.getElementById("custPhone").value,
-                car_model: document.getElementById("carModel").value,
-                service_type: document.getElementById("serviceInput").value,
-                service_date: document.getElementById("serviceDate").value
-            };
-
             try {
                 const res = await fetch(API_URL, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({
+                        customer_name: document.getElementById("custName").value,
+                        email: currentUser.email,
+                        phone: document.getElementById("custPhone").value,
+                        car_model: document.getElementById("carModel").value,
+                        service_type: document.getElementById("serviceInput").value,
+                        service_date: document.getElementById("serviceDate").value
+                    })
                 });
                 if (res.ok) {
-                    alert("Studio Appointment Booked Successfully!");
+                    alert("Appointment Booked Successfully!");
                     document.getElementById("bookingForm").reset();
                     closeBooking();
                 } else {
-                    alert("Booking failed. Please check details.");
+                    alert("Booking failed.");
                 }
             } catch (err) {
-                alert("Server connection error! Make sure backend is running.");
+                alert("Server waking up! Wait 15 seconds and click Confirm again.");
             } finally {
                 btn.innerText = "CONFIRM APPOINTMENT";
                 btn.disabled = false;
