@@ -16,7 +16,6 @@
       --accent: #f5b915;
       --accent-glow: rgba(245, 185, 21, 0.25);
       --accent-hover: #e0a60c;
-      --footer-blue: #0ea5e9;
       --text: #f5f5f7;
       --muted: #9ca3af;
       --green: #22c55e;
@@ -117,7 +116,7 @@
       50% { opacity: 0.5; transform: scale(1.25); }
     }
 
-    /* Hero with Background Video */
+    /* Hero with Background Video + Ken-Burns Animation */
     .hero {
       position: relative;
       min-height: 86vh;
@@ -127,25 +126,27 @@
       overflow: hidden;
       background: #070709;
     }
+    .hero-bg-anim {
+      position: absolute; inset: 0; z-index: 0;
+      background: url('https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      animation: kenBurns 18s ease-in-out infinite alternate;
+      opacity: 0.55;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.12) translate(-1.5%, -1.5%); }
+    }
     .hero-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-      opacity: 0.48;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0; opacity: 0.6;
     }
     .hero-overlay {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: linear-gradient(to bottom, rgba(7,7,9,0.55) 0%, rgba(7,7,9,0.75) 60%, rgba(7,7,9,0.98) 100%);
       z-index: 1;
     }
     .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 900px;
+      position: relative; z-index: 2; max-width: 900px;
     }
     .hero-price-pill {
       display: inline-flex; align-items: center; gap: 8px;
@@ -269,6 +270,12 @@
     .card-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 1rem; }
     .card h3 { color: var(--accent); font-size: 1.2rem; margin-bottom: 0.4rem; }
     .card p { color: var(--muted); font-size: 0.94rem; }
+    .service-price-tag {
+      display: inline-block; margin-bottom: 0.5rem;
+      padding: 0.28rem 0.7rem; border-radius: 6px;
+      background: rgba(245, 185, 21, 0.14); border: 1px solid rgba(245, 185, 21, 0.4);
+      color: var(--accent); font-size: 0.85rem; font-weight: 700;
+    }
     .price { font-family: 'Montserrat', sans-serif; font-size: 1.75rem; font-weight: 800; color: var(--text); margin: 0.35rem 0; }
     .pkg-featured { border-color: var(--accent); box-shadow: 0 0 30px rgba(245, 185, 21, 0.12); }
 
@@ -282,7 +289,7 @@
     .faq-item h4 { color: var(--accent); margin-bottom: 0.35rem; font-size: 1.02rem; }
     .faq-item p { color: var(--muted); font-size: 0.94rem; }
 
-    /* 3-Column Professional Footer (24/9 style) */
+    /* 3-Column Professional Footer */
     footer {
       background: #000000;
       border-top: 1px solid var(--border);
@@ -316,7 +323,7 @@
     }
     .social-btn {
       width: 38px; height: 38px; border-radius: 50%;
-      background: #fff; color: #000;
+      background: #fff; color: #000; font-weight: 800; font-size: 0.82rem;
       display: inline-flex; align-items: center; justify-content: center;
       text-decoration: none; transition: transform 0.2s, background 0.2s;
     }
@@ -399,10 +406,11 @@
     </nav>
   </header>
 
-  <!-- Hero with Auto-Playing Background Video -->
+  <!-- Hero Section with Video + Ken-Burns Animation -->
   <section class="hero" id="home">
-    <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1800&q=80">
-      <source src="https://assets.mixkit.co/videos/preview/mixkit-sports-car-being-washed-with-foam-42921-large.mp4" type="video/mp4" />
+    <div class="hero-bg-anim"></div>
+    <video class="hero-video" autoplay muted loop playsinline preload="auto">
+      <source src="https://videos.pexels.com/video-files/6872066/6872066-hd_1920_1080_25fps.mp4" type="video/mp4" />
     </video>
     <div class="hero-overlay"></div>
     <div class="hero-content">
@@ -488,19 +496,20 @@
     </div>
   </section>
 
-  <!-- Services -->
+  <!-- Services with Price Tags -->
   <section id="services" class="alt-bg">
     <h2 class="section-title reveal">Our <span>Services</span></h2>
-    <p class="section-sub reveal">Choose a service to book your slot directly or chat with us on WhatsApp.</p>
+    <p class="section-sub reveal">Transparent pricing for every service. Book online or chat on WhatsApp.</p>
     <div class="grid">
       <div class="card reveal">
         <img class="card-img" src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=800&q=80" alt="Denting & Painting" />
         <div class="card-body">
           <div>
+            <span class="service-price-tag">Starting @ ₹3,500 / panel</span>
             <h3>Denting &amp; Painting</h3>
             <p>Precision panel beating, computerized color matching, and dust-free booth finish.</p>
           </div>
-          <button class="btn btn-primary" onclick="openBookingModal('Denting & Painting')">Book Denting &amp; Painting</button>
+          <button class="btn btn-primary" onclick="openBookingModal('Denting & Painting')">Book — ₹3,500+</button>
         </div>
       </div>
 
@@ -508,10 +517,11 @@
         <img class="card-img" src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80" alt="Paint Protection Film" />
         <div class="card-body">
           <div>
+            <span class="service-price-tag">Starting @ ₹45,000</span>
             <h3>Paint Protection Film (PPF)</h3>
             <p>Self-healing TPU film shielding your car from stone chips, swirls, and UV rays.</p>
           </div>
-          <button class="btn btn-primary" onclick="openBookingModal('Paint Protection Film (PPF)')">Book PPF</button>
+          <button class="btn btn-primary" onclick="openBookingModal('Paint Protection Film (PPF)')">Book — ₹45,000+</button>
         </div>
       </div>
 
@@ -519,10 +529,11 @@
         <img class="card-img" src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80" alt="Ceramic Coating" />
         <div class="card-body">
           <div>
+            <span class="service-price-tag">Starting @ ₹18,000</span>
             <h3>Ceramic Coating</h3>
             <p>9H hydrophobic glass coating for deep mirror shine and effortless cleaning.</p>
           </div>
-          <button class="btn btn-primary" onclick="openBookingModal('Ceramic Coating')">Book Ceramic Coating</button>
+          <button class="btn btn-primary" onclick="openBookingModal('Ceramic Coating')">Book — ₹18,000+</button>
         </div>
       </div>
 
@@ -530,10 +541,11 @@
         <img class="card-img" src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=800&q=80" alt="Interior Detailing" />
         <div class="card-body">
           <div>
+            <span class="service-price-tag">Starting @ ₹1,800</span>
             <h3>Interior Detailing</h3>
             <p>Deep steam sanitization, leather conditioning, and dashboard UV protection.</p>
           </div>
-          <button class="btn btn-primary" onclick="openBookingModal('Interior Detailing')">Book Interior Detailing</button>
+          <button class="btn btn-primary" onclick="openBookingModal('Interior Detailing')">Book — ₹1,800+</button>
         </div>
       </div>
 
@@ -541,10 +553,11 @@
         <img class="card-img" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80" alt="Periodic Service" />
         <div class="card-body">
           <div>
+            <span class="service-price-tag">Starting @ ₹2,499</span>
             <h3>Periodic Service</h3>
             <p>Oil &amp; filter change, brake check, coolant top-up, and full 40-point inspection.</p>
           </div>
-          <button class="btn btn-primary" onclick="openBookingModal('Periodic Service')">Book Periodic Service</button>
+          <button class="btn btn-primary" onclick="openBookingModal('Periodic Service')">Book — ₹2,499+</button>
         </div>
       </div>
 
@@ -552,10 +565,11 @@
         <img class="card-img" src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80" alt="Custom Paint Job" />
         <div class="card-body">
           <div>
+            <span class="service-price-tag">Starting @ ₹35,000</span>
             <h3>Custom Paint Job</h3>
             <p>Full-body color change, dual-tone roofs, alloy painting, and matte finishes.</p>
           </div>
-          <button class="btn btn-primary" onclick="openBookingModal('Custom Paint Job')">Book Custom Paint</button>
+          <button class="btn btn-primary" onclick="openBookingModal('Custom Paint Job')">Book — ₹35,000+</button>
         </div>
       </div>
     </div>
@@ -615,7 +629,7 @@
     </div>
   </section>
 
-  <!-- 3-Column Professional Footer (24/9 Style) -->
+  <!-- 3-Column Professional Footer -->
   <footer>
     <div class="footer-grid">
       <div class="footer-col">
@@ -688,14 +702,14 @@
         </div>
         <div class="form-group">
           <select id="serviceType" required>
-            <option value="Essential Wash & Gloss">Essential Wash & Gloss (₹1,200)</option>
-            <option value="Denting & Painting">Denting & Painting</option>
-            <option value="Paint Protection Film (PPF)">Paint Protection Film (PPF)</option>
-            <option value="Ceramic Coating">Ceramic Coating</option>
-            <option value="Interior Detailing">Interior Detailing</option>
-            <option value="Periodic Service">Periodic Service</option>
-            <option value="Custom Paint Job">Custom Paint Job</option>
+            <option value="Essential Wash & Gloss">Essential Wash &amp; Gloss (₹1,200)</option>
+            <option value="Interior Detailing">Interior Detailing (₹1,800+)</option>
+            <option value="Periodic Service">Periodic Service (₹2,499+)</option>
+            <option value="Denting & Painting">Denting &amp; Painting (₹3,500/panel)</option>
             <option value="Pro Detailing Combo">Pro Detailing Combo (₹4,999)</option>
+            <option value="Ceramic Coating">Ceramic Coating (₹18,000+)</option>
+            <option value="Custom Paint Job">Custom Paint Job (₹35,000+)</option>
+            <option value="Paint Protection Film (PPF)">Paint Protection Film / PPF (₹45,000+)</option>
           </select>
         </div>
         <div class="form-group">
