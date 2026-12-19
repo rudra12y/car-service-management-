@@ -39,9 +39,12 @@ def init_db():
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 customer_name TEXT NOT NULL,
                 phone TEXT DEFAULT '',
+                email TEXT DEFAULT '',
                 car_model TEXT NOT NULL,
-                service TEXT NOT NULL,
+                service TEXT DEFAULT '',
+                service_type TEXT DEFAULT '',
                 booking_date TEXT DEFAULT '',
+                service_date TEXT DEFAULT '',
                 status TEXT DEFAULT 'Pending',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
@@ -49,7 +52,11 @@ def init_db():
         # Auto-migrate missing columns if old DB exists
         ensure_column(conn, "users", "name", "TEXT DEFAULT 'User'")
         ensure_column(conn, "bookings", "phone", "TEXT DEFAULT ''")
+        ensure_column(conn, "bookings", "email", "TEXT DEFAULT ''")
+        ensure_column(conn, "bookings", "service", "TEXT DEFAULT ''")
+        ensure_column(conn, "bookings", "service_type", "TEXT DEFAULT ''")
         ensure_column(conn, "bookings", "booking_date", "TEXT DEFAULT ''")
+        ensure_column(conn, "bookings", "service_date", "TEXT DEFAULT ''")
 
         conn.execute(
             "INSERT OR IGNORE INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
@@ -124,9 +131,10 @@ def create_booking():
     data = request.get_json(silent=True) or {}
     customer_name = (data.get("customer_name") or "").strip()
     phone = (data.get("phone") or "").strip()
+    email = (data.get("email") or "").strip()
     car_model = (data.get("car_model") or "").strip()
-    service = (data.get("service") or "").strip()
-    booking_date = (data.get("booking_date") or "").strip()
+    service = (data.get("service") or data.get("service_type") or "").strip()
+    booking_date = (data.get("booking_date") or data.get("service_date") or "").strip()
     status = data.get("status") or "Pending"
 
     if not customer_name or not car_model or not service:
@@ -134,8 +142,10 @@ def create_booking():
 
     with get_db() as conn:
         cur = conn.execute(
-            "INSERT INTO bookings (customer_name, phone, car_model, service, booking_date, status) VALUES (?, ?, ?, ?, ?, ?)",
-            (customer_name, phone, car_model, service, booking_date, status),
+            """INSERT INTO bookings
+               (customer_name, phone, email, car_model, service, service_type, booking_date, service_date, status)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (customer_name, phone, email, car_model, service, service, booking_date, booking_date, status),
         )
         conn.commit()
         new_id = cur.lastrowid
