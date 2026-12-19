@@ -1,18 +1,123 @@
-<span id="serverBadge">● Server Offline</span>
+<!-- Automotiv Live Booking Modal -->
+<div id="bookingModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#141414; border:1px solid #eab308; border-radius:12px; width:100%; max-width:420px; padding:24px; color:#fff; font-family:Arial,sans-serif; position:relative;">
+    <button type="button" onclick="closeBookingModal()" style="position:absolute; top:12px; right:14px; background:none; border:none; color:#aaa; font-size:22px; cursor:pointer;">&times;</button>
+    <h2 style="margin:0 0 16px; color:#eab308; text-align:center;">Book Your Service</h2>
+    <form id="modalBookingForm">
+      <input type="text" id="mCustName" placeholder="Full Name" required style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; border-radius:6px; border:1px solid #333; background:#222; color:#fff;" />
+      <input type="tel" id="mCustPhone" placeholder="Mobile Number" required style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; border-radius:6px; border:1px solid #333; background:#222; color:#fff;" />
+      <input type="text" id="mCarModel" placeholder="Car Model (e.g. Maruti Dzire)" required style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; border-radius:6px; border:1px solid #333; background:#222; color:#fff;" />
+      <select id="mService" required style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:10px; border-radius:6px; border:1px solid #333; background:#222; color:#fff;">
+        <option value="Denting & Painting">Denting & Painting</option>
+        <option value="Paint Protection Film (PPF)">Paint Protection Film (PPF)</option>
+        <option value="Ceramic Coating">Ceramic Coating</option>
+        <option value="Interior Detailing">Interior Detailing</option>
+        <option value="Periodic Service">Periodic Service</option>
+        <option value="Custom Paint Job">Custom Paint Job</option>
+      </select>
+      <input type="date" id="mDate" required style="width:100%; box-sizing:border-box; padding:10px; margin-bottom:14px; border-radius:6px; border:1px solid #333; background:#222; color:#fff;" />
+      <button type="submit" style="width:100%; padding:12px; border:0; border-radius:6px; background:#eab308; color:#111; font-weight:700; cursor:pointer; font-size:15px;">Confirm Booking</button>
+    </form>
+    <div id="mMsg" style="margin-top:10px; text-align:center; font-size:13px; min-height:18px;"></div>
+  </div>
+</div>
+
 <script>
   const BASE_HOST = "https://car-service-management.onrender.com";
-  async function checkServer() {
-    const el = document.getElementById("serverBadge");
+
+  async function updateServerStatus() {
     try {
       const res = await fetch(`${BASE_HOST}/api/health`);
       if (res.ok) {
-        el.textContent = "● Server Online";
-        el.style.color = "#22c55e";
-        return;
+        document.querySelectorAll("span, div, a, button").forEach(el => {
+          if (el.children.length === 0 && el.textContent.includes("Server Offline")) {
+            el.textContent = "● Server Online";
+            el.style.color = "#86efac";
+            el.style.borderColor = "#14532d";
+          }
+        });
       }
     } catch {}
-    el.textContent = "● Server Offline";
-    el.style.color = "#ef4444";
   }
-  checkServer();
+
+  function openBookingModal(serviceName) {
+    const userStr = localStorage.getItem("user");
+    if (!userStr) {
+      localStorage.setItem("pending_service", serviceName || "Denting & Painting");
+      window.location.href = "./login.html";
+      return;
+    }
+    const user = JSON.parse(userStr);
+    document.getElementById("mCustName").value = user.name || "";
+    const sel = document.getElementById("mService");
+    if (serviceName) {
+      const match = [...sel.options].find(o => o.value.toLowerCase().includes(serviceName.toLowerCase()));
+      if (match) sel.value = match.value;
+    }
+    document.getElementById("mDate").valueAsDate = new Date();
+    document.getElementById("mMsg").textContent = "";
+    document.getElementById("bookingModal").style.display = "flex";
+  }
+
+  function closeBookingModal() {
+    document.getElementById("bookingModal").style.display = "none";
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    updateServerStatus();
+
+    document.querySelectorAll("a, button").forEach(btn => {
+      const txt = btn.textContent.trim().toLowerCase();
+      if (txt.includes("book slot") || txt.includes("book your slot") || txt.includes("book now")) {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          openBookingModal("Denting & Painting");
+        });
+      }
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const pending = localStorage.getItem("pending_service");
+    if ((params.get("openBooking") === "1" || pending) && localStorage.getItem("user")) {
+      localStorage.removeItem("pending_service");
+      openBookingModal(pending || "Denting & Painting");
+    }
+  });
+
+  document.getElementById("modalBookingForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById("mMsg");
+    msg.style.color = "#eab308";
+    msg.textContent = "Saving booking...";
+
+    const payload = {
+      customer_name: document.getElementById("mCustName").value.trim(),
+      phone: document.getElementById("mCustPhone").value.trim(),
+      car_model: document.getElementById("mCarModel").value.trim(),
+      service: document.getElementById("mService").value,
+      booking_date: document.getElementById("mDate").value,
+      status: "Pending"
+    };
+
+    try {
+      const res = await fetch(`${BASE_HOST}/api/bookings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (res.ok) {
+        msg.style.color = "#22c55e";
+        msg.textContent = `Booking #${data.id} confirmed!`;
+        e.target.reset();
+        setTimeout(closeBookingModal, 2000);
+      } else {
+        msg.style.color = "#f87171";
+        msg.textContent = data.message || "Booking failed.";
+      }
+    } catch {
+      msg.style.color = "#f87171";
+      msg.textContent = "Server waking up! Wait 15s and try again.";
+    }
+  });
 </script>
