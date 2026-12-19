@@ -6,21 +6,44 @@
     <title>Admin CMS - Automotiv Bardoli</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #111; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; background: #111; }
         th, td { padding: 14px; border-bottom: 1px solid #222; font-size: 13px; text-align: left; }
         th { background: #1a1a1a; color: #f5b800; }
+        .wa-link { color: #22c55e; font-weight: 700; text-decoration: none; margin-left: 8px; }
     </style>
 </head>
 <body>
     <nav class="navbar">
         <a href="index.html" class="logo"><span>AUTO</span>MOTIV ADMIN</a>
-        <div class="top-actions"><a href="index.html" class="btn-outline-sm">Website</a><button onclick="logout()" class="btn-yellow-sm" style="border:none;cursor:pointer;">Logout</button></div>
+        <div class="top-actions">
+            <span class="status-pill status-waking" id="adminServerStatus"><span class="status-dot"></span>Checking...</span>
+            <a href="index.html" class="btn-outline-sm">Website</a>
+            <button onclick="logout()" class="btn-yellow-sm" style="border:none;cursor:pointer;">Logout</button>
+        </div>
     </nav>
     <section class="section-pad">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h2 class="sec-heading">CUSTOMER <span class="yellow-text">BOOKINGS</span></h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h2 class="sec-heading" style="margin-bottom:0;">CUSTOMER <span class="yellow-text">BOOKINGS</span></h2>
             <button onclick="load()" class="btn-yellow">Refresh</button>
         </div>
+
+        <!-- NEW: 3. Summary Stats -->
+        <div class="admin-stats">
+            <div class="admin-stat-box"><p>Total Bookings</p><h3 id="statTotal">0</h3></div>
+            <div class="admin-stat-box"><p>Pending</p><h3 id="statPending" style="color:#f5b800;">0</h3></div>
+            <div class="admin-stat-box"><p>Completed</p><h3 id="statDone" style="color:#22c55e;">0</h3></div>
+        </div>
+
+        <!-- NEW: 3. Search & Filter -->
+        <div class="admin-controls">
+            <input type="text" id="searchInput" class="input-dark" placeholder="Search name, phone, car or service..." oninput="renderTable()">
+            <select id="statusFilter" class="input-dark" style="max-width:180px;" onchange="renderTable()">
+                <option value="ALL">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+            </select>
+        </div>
+
         <div style="overflow-x:auto;">
             <table>
                 <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Car</th><th>Service</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
@@ -29,22 +52,63 @@
         </div>
     </section>
     <script>
-        const API_URL = "http://127.0.0.1:5000/api/bookings";
+        const BASE_HOST = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
+            ? "http://127.0.0.1:5000"
+            : "https://car-service-management-backend.onrender.com";
+        const API_URL = `${BASE_HOST}/api/bookings`;
+
         const u = JSON.parse(localStorage.getItem("studioUser"));
-        if (!u || u.role !== "admin") { window.location.email = "login.html"; }
+        if (!u || u.role !== "admin") { window.location.href = "login.html"; }
         function logout() { localStorage.removeItem("studioUser"); window.location.href = "login.html"; }
+
+        let allBookings = [];
+
+        function setServerBadge(online) {
+            const el = document.getElementById("adminServerStatus");
+            el.className = online ? "status-pill status-online" : "status-pill status-offline";
+            el.innerHTML = online ? `<span class="status-dot"></span>Backend Live` : `<span class="status-dot"></span>Backend Offline`;
+        }
+
+        function renderTable() {
+            const q = document.getElementById("searchInput").value.toLowerCase();
+            const sf = document.getElementById("statusFilter").value;
+            const filtered = allBookings.filter(b => {
+                const matchText = `${b.customer_name} ${b.phone} ${b.car_model} ${b.service_type}`.toLowerCase().includes(q);
+                const matchStatus = sf === "ALL" || b.status === sf;
+                return matchText && matchStatus;
+            });
+
+            document.getElementById("statTotal").innerText = allBookings.length;
+            document.getElementById("statPending").innerText = allBookings.filter(b => b.status === "Pending").length;
+            document.getElementById("statDone").innerText = allBookings.filter(b => b.status === "Completed").length;
+
+            const tb = document.getElementById("tb");
+            tb.innerHTML = filtered.length ? filtered.map(b => `<tr>
+                <td>#${b.id}</td>
+                <td>${b.customer_name}</td>
+                <td><a href="tel:${b.phone}" style="color:#fff;">${b.phone}</a> <a class="wa-link" target="_blank" href="https://wa.me/91${b.phone}?text=Hi%20${encodeURIComponent(b.customer_name)},%20your%20${encodeURIComponent(b.service_type)}%20booking%20at%20Automotiv%20Bardoli%20is%20received!">WA</a></td>
+                <td>${b.car_model}</td>
+                <td style="color:#f5b800;font-weight:700;">${b.service_type}</td>
+                <td>${b.service_date}</td>
+                <td>${b.status}</td>
+                <td>${b.status === 'Pending' ? `<button class="btn-yellow-sm" style="border:none;cursor:pointer;" onclick="done(${b.id})">Mark Done</button>` : '✔ Done'}</td>
+            </tr>`).join('') : '<tr><td colspan="8">No matching bookings found.</td></tr>';
+        }
+
         async function load() {
             const tb = document.getElementById("tb");
             try {
                 const res = await fetch(API_URL);
-                const data = await res.json();
-                tb.innerHTML = data.length ? data.map(b => `<tr>
-                    <td>#${b.id}</td><td>${b.customer_name}</td><td>${b.phone}</td><td>${b.car_model}</td>
-                    <td style="color:#f5b800;font-weight:700;">${b.service_type}</td><td>${b.service_date}</td><td>${b.status}</td>
-                    <td>${b.status==='Pending'?`<button class="btn-yellow-sm" style="border:none;cursor:pointer;" onclick="done(${b.id})">Mark Done</button>`:'✔ Done'}</td>
-                </tr>`).join('') : '<tr><td colspan="8">No bookings yet.</td></tr>';
-            } catch(e) { tb.innerHTML = '<tr><td colspan="8">Server error. Make sure backend is running.</td></tr>'; }
+                if (!res.ok) throw new Error();
+                allBookings = await res.json();
+                setServerBadge(true);
+                renderTable();
+            } catch {
+                setServerBadge(false);
+                tb.innerHTML = '<tr><td colspan="8">Server offline or waking up. Make sure backend is running, then click Refresh.</td></tr>';
+            }
         }
+
         async function done(id) {
             await fetch(`${API_URL}/${id}`, { method: "PUT", headers: {"Content-Type":"application/json"}, body: JSON.stringify({status:"Completed"}) });
             load();

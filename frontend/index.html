@@ -14,6 +14,7 @@
             <span>📞 7984651607</span>
         </div>
         <div class="top-actions" id="topAuthArea">
+            <span class="status-pill status-waking" id="serverStatus"><span class="status-dot"></span>Checking server...</span>
             <a href="login.html" class="btn-yellow-sm">Login / Sign Up</a>
         </div>
     </div>
@@ -22,23 +23,9 @@
         <a href="index.html" class="logo"><span>AUTO</span>MOTIV</a>
         <ul class="nav-menu">
             <li><a href="index.html">Home</a></li>
-            <li><a href="#about">About Us</a></li>
-            <li>
-                <a href="#services">Services ▾</a>
-                <div class="dropdown-menu">
-                    <a href="javascript:void(0)" onclick="openBooking('Paint Protection Film')">Paint Protection Film</a>
-                    <a href="javascript:void(0)" onclick="openBooking('Ceramic & Graphene Coating')">Ceramic & Graphene Coating</a>
-                    <a href="javascript:void(0)" onclick="openBooking('Panel Painting')">Panel Painting</a>
-                    <a href="javascript:void(0)" onclick="openBooking('Full Body Painting')">Full Body Painting</a>
-                    <a href="javascript:void(0)" onclick="openBooking('Insurance / Accidental Repair')">Insurance / Accidental Repair</a>
-                    <a href="javascript:void(0)" onclick="openBooking('Sound Damping')">Sound Damping</a>
-                    <a href="javascript:void(0)" onclick="openBooking('Safety Glazing Film')">Safety Glazing Film</a>
-                    <a href="javascript:void(0)" onclick="openBooking('Sunroof Protection Film')">Sunroof Protection Film</a>
-                    <a href="javascript:void(0)" onclick="openBooking('Vinyl Wrap')">Vinyl Wrap</a>
-                    <a href="javascript:void(0)" onclick="openBooking('Miscellaneous')">Miscellaneous</a>
-                </div>
-            </li>
-            <li><a href="#gallery">Our Gallery</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#compare">Compare</a></li>
+            <li><a href="#before-after">Results</a></li>
             <li><a href="#process">Process</a></li>
         </ul>
         <button class="btn-yellow" onclick="openBooking('General Service Enquiry')">Service Enquiry</button>
@@ -69,71 +56,53 @@
     <section class="section-pad" id="services" style="padding-top:10px;">
         <h2 class="sec-heading" data-aos="fade-right">CHOOSE FROM A RANGE OF <span class="yellow-text">PREMIUM SERVICES</span></h2>
         <div class="services-grid">
-            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Paint Protection Film')">
-                <div class="srv-img-box"><img src="https://images.pexels.com/photos/6872148/pexels-photo-6872148.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Paint Protection Film"></div>
-                <div class="srv-title"><h4>Paint Protection Film</h4><span class="srv-arrow">↗</span></div>
-            </div>
-            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Ceramic & Graphene Coating')">
-                <div class="srv-img-box"><img src="https://images.pexels.com/photos/6872572/pexels-photo-6872572.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Ceramic & Graphene Coating"></div>
-                <div class="srv-title"><h4>Ceramic & Graphene Coating</h4><span class="srv-arrow">↗</span></div>
-            </div>
-            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Panel Painting')">
-                <div class="srv-img-box"><img src="https://images.pexels.com/photos/8986118/pexels-photo-8986118.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Panel Painting"></div>
-                <div class="srv-title"><h4>Panel Painting</h4><span class="srv-arrow">↗</span></div>
-            </div>
-            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Full Body Painting')">
-                <div class="srv-img-box"><img src="https://images.pexels.com/photos/8986070/pexels-photo-8986070.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Full Body Painting"></div>
-                <div class="srv-title"><h4>Full Body Painting</h4><span class="srv-arrow">↗</span></div>
-            </div>
-            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Insurance / Accidental Repair')">
-                <div class="srv-img-box"><img src="https://images.pexels.com/photos/4489749/pexels-photo-4489749.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Insurance / Accidental Repair"></div>
-                <div class="srv-title"><h4>Insurance / Accidental Repair</h4><span class="srv-arrow">↗</span></div>
-            </div>
-            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Sound Damping')">
-                <div class="srv-img-box"><img src="https://images.pexels.com/photos/4489794/pexels-photo-4489794.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sound Damping"></div>
-                <div class="srv-title"><h4>Sound Damping</h4><span class="srv-arrow">↗</span></div>
-            </div>
-            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Safety Glazing Film')">
-                <div class="srv-img-box"><img src="https://images.pexels.com/photos/6872601/pexels-photo-6872601.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Safety Glazing Film"></div>
-                <div class="srv-title"><h4>Safety Glazing Film</h4><span class="srv-arrow">↗</span></div>
-            </div>
-            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Sunroof Protection Film')">
-                <div class="srv-img-box"><img src="https://images.pexels.com/photos/6872164/pexels-photo-6872164.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sunroof Protection Film"></div>
-                <div class="srv-title"><h4>Sunroof Protection Film</h4><span class="srv-arrow">↗</span></div>
-            </div>
-            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Vinyl Wrap')">
-                <div class="srv-img-box"><img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Vinyl Wrap"></div>
-                <div class="srv-title"><h4>Vinyl Wrap</h4><span class="srv-arrow">↗</span></div>
-            </div>
-            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Miscellaneous')">
-                <div class="srv-img-box"><img src="https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Miscellaneous"></div>
-                <div class="srv-title"><h4>Miscellaneous</h4><span class="srv-arrow">↗</span></div>
-            </div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Paint Protection Film')"><div class="srv-img-box"><img src="https://images.pexels.com/photos/6872148/pexels-photo-6872148.jpeg?auto=compress&cs=tinysrgb&w=600" alt="PPF"></div><div class="srv-title"><h4>Paint Protection Film</h4><span class="srv-arrow">↗</span></div></div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Ceramic & Graphene Coating')"><div class="srv-img-box"><img src="https://images.pexels.com/photos/6872572/pexels-photo-6872572.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Ceramic"></div><div class="srv-title"><h4>Ceramic & Graphene Coating</h4><span class="srv-arrow">↗</span></div></div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Panel Painting')"><div class="srv-img-box"><img src="https://images.pexels.com/photos/8986118/pexels-photo-8986118.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Panel Painting"></div><div class="srv-title"><h4>Panel Painting</h4><span class="srv-arrow">↗</span></div></div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Full Body Painting')"><div class="srv-img-box"><img src="https://images.pexels.com/photos/8986070/pexels-photo-8986070.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Full Body"></div><div class="srv-title"><h4>Full Body Painting</h4><span class="srv-arrow">↗</span></div></div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Insurance / Accidental Repair')"><div class="srv-img-box"><img src="https://images.pexels.com/photos/4489749/pexels-photo-4489749.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Insurance"></div><div class="srv-title"><h4>Insurance / Accidental Repair</h4><span class="srv-arrow">↗</span></div></div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Sound Damping')"><div class="srv-img-box"><img src="https://images.pexels.com/photos/4489794/pexels-photo-4489794.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sound Damping"></div><div class="srv-title"><h4>Sound Damping</h4><span class="srv-arrow">↗</span></div></div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Safety Glazing Film')"><div class="srv-img-box"><img src="https://images.pexels.com/photos/6872601/pexels-photo-6872601.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Safety Glazing"></div><div class="srv-title"><h4>Safety Glazing Film</h4><span class="srv-arrow">↗</span></div></div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Sunroof Protection Film')"><div class="srv-img-box"><img src="https://images.pexels.com/photos/6872164/pexels-photo-6872164.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sunroof Film"></div><div class="srv-title"><h4>Sunroof Protection Film</h4><span class="srv-arrow">↗</span></div></div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Vinyl Wrap')"><div class="srv-img-box"><img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Vinyl Wrap"></div><div class="srv-title"><h4>Vinyl Wrap</h4><span class="srv-arrow">↗</span></div></div>
+            <div class="srv-card" data-aos="fade-up" onclick="openBooking('Miscellaneous')"><div class="srv-img-box"><img src="https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Misc"></div><div class="srv-title"><h4>Miscellaneous</h4><span class="srv-arrow">↗</span></div></div>
         </div>
     </section>
 
-    <section class="section-pad" style="padding-top:10px;">
-        <div class="stats-social-grid" data-aos="fade-up">
-            <div class="stats-boxes">
-                <div class="stat-card"><h3>1,000+</h3><p>Happy Customers</p></div>
-                <div class="stat-card"><h3>20,000+</h3><p>Hours of Work</p></div>
-                <div class="stat-card"><h3>2,000+</h3><p>Projects Handled</p></div>
-                <div class="stat-card"><h3>8+</h3><p>Years of Experience</p></div>
+    <!-- NEW: 1. Before / After Slider -->
+    <section class="section-pad" id="before-after" style="padding-top:10px;">
+        <h2 class="sec-heading" data-aos="fade-up">BEFORE & <span class="yellow-text">AFTER RESULTS</span></h2>
+        <div class="ba-container" data-aos="zoom-in">
+            <img class="ba-img" src="https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="After">
+            <div class="ba-before-wrap" id="baBefore">
+                <img src="https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Before">
             </div>
-            <div class="social-boxes">
-                <div class="soc-card soc-yt"><h3>10,000+</h3><p>YouTube Subscribers</p></div>
-                <div class="soc-card soc-ig"><h3>50K+</h3><p>Instagram Followers</p></div>
-                <div class="soc-card soc-fb"><h3>30K+</h3><p>Facebook Community</p></div>
-            </div>
+            <span class="ba-badge left">BEFORE</span>
+            <span class="ba-badge right">AFTER GLOSS</span>
+            <input type="range" min="5" max="95" value="50" class="ba-slider" id="baSlider" aria-label="Before and after slider">
         </div>
     </section>
 
-    <section class="section-pad" id="gallery" style="padding-top:10px;">
-        <h2 class="sec-heading">OUR <span class="yellow-text">GALLERY</span></h2>
-        <div class="gallery-grid">
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gallery 1"></div>
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/8986118/pexels-photo-8986118.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gallery 2"></div>
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/4489702/pexels-photo-4489702.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gallery 3"></div>
+    <!-- NEW: 2. Comparison Table -->
+    <section class="section-pad" id="compare" style="padding-top:10px;">
+        <h2 class="sec-heading" data-aos="fade-up">PPF vs CERAMIC vs <span class="yellow-text">GRAPHENE</span></h2>
+        <div class="comp-wrap" data-aos="fade-up">
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>PPF (Paint Protection Film)</th>
+                        <th>Ceramic Coating</th>
+                        <th>Graphene Coating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Stone Chip & Scratch Protection</td><td>★★★★★ (Self-healing)</td><td>★★☆☆☆ (Light swirls)</td><td>★★★☆☆ (Stronger coat)</td></tr>
+                    <tr><td>Gloss & Hydrophobic Shine</td><td>High Gloss / Matte</td><td>Mirror Gloss</td><td>Deep Wet Gloss</td></tr>
+                    <tr><td>Typical Life / Warranty</td><td>5 – 10 Years</td><td>3 – 5 Years</td><td>5 – 7 Years</td></tr>
+                    <tr><td>Best For</td><td>New cars & highway drives</td><td>Daily shine & easy wash</td><td>Heat/water-spot resistance</td></tr>
+                </tbody>
+            </table>
         </div>
     </section>
 
@@ -149,23 +118,9 @@
 
     <footer class="footer">
         <div class="footer-grid">
-            <div>
-                <div class="logo"><span>AUTO</span>MOTIV</div>
-                <p>Damdod Road, Bardoli, Gujarat, India.</p>
-            </div>
-            <div>
-                <h4>Quick Links</h4>
-                <a href="index.html">Home</a>
-                <a href="#services">Services</a>
-                <a href="#gallery">Our Gallery</a>
-                <a href="login.html">Customer / Admin Login</a>
-            </div>
-            <div>
-                <h4>Contact Us</h4>
-                <p>✉ rudragoswamiqwe@gmail.com</p>
-                <p>📞 7984651607</p>
-                <p>📍 Damdod Road, Bardoli</p>
-            </div>
+            <div><div class="logo"><span>AUTO</span>MOTIV</div><p>Damdod Road, Bardoli, Gujarat, India.</p></div>
+            <div><h4>Quick Links</h4><a href="index.html">Home</a><a href="#services">Services</a><a href="#compare">Compare</a><a href="login.html">Customer / Admin Login</a></div>
+            <div><h4>Contact Us</h4><p>✉ rudragoswamiqwe@gmail.com</p><p>📞 7984651607</p><p>📍 Damdod Road, Bardoli</p></div>
         </div>
     </footer>
 
@@ -188,45 +143,59 @@
     <script>
         AOS.init({ duration: 600, once: true });
 
-        const API_URL = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
-            ? "http://127.0.0.1:5000/api/bookings"
-            : "https://car-service-management-backend.onrender.com/api/bookings";
+        const BASE_HOST = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
+            ? "http://127.0.0.1:5000"
+            : "https://car-service-management-backend.onrender.com";
+        const API_URL = `${BASE_HOST}/api/bookings`;
+
+        // Before / After Slider Logic
+        document.getElementById("baSlider").addEventListener("input", (e) => {
+            document.getElementById("baBefore").style.width = `${e.target.value}%`;
+        });
+
+        // 4. Backend Health Check
+        async function checkServer() {
+            const el = document.getElementById("serverStatus");
+            if (!el) return;
+            try {
+                const res = await fetch(`${BASE_HOST}/`);
+                if (res.ok) {
+                    el.className = "status-pill status-online";
+                    el.innerHTML = `<span class="status-dot"></span>Server Live`;
+                } else {
+                    throw new Error();
+                }
+            } catch {
+                el.className = "status-pill status-offline";
+                el.innerHTML = `<span class="status-dot"></span>Server Offline`;
+            }
+        }
 
         const currentUser = JSON.parse(localStorage.getItem("studioUser"));
         if (currentUser) {
             document.getElementById("topAuthArea").innerHTML =
+                `<span class="status-pill status-waking" id="serverStatus"><span class="status-dot"></span>Checking...</span> ` +
                 `<span style="color:#f5b800;font-weight:700;">Hi, ${currentUser.full_name}</span> ` +
                 `${currentUser.role === 'admin' ? '<a href="admin.html" class="btn-outline-sm">Admin CMS</a>' : ''} ` +
                 `<a href="#" onclick="logout()" class="btn-yellow-sm">Logout</a>`;
         }
+        checkServer();
 
-        function logout() {
-            localStorage.removeItem("studioUser");
-            window.location.href = "login.html";
-        }
-
+        function logout() { localStorage.removeItem("studioUser"); window.location.href = "login.html"; }
         function openBooking(s) {
-            if (!currentUser) {
-                alert("Please Login or Sign Up first!");
-                window.location.href = "login.html";
-                return;
-            }
+            if (!currentUser) { alert("Please Login or Sign Up first!"); window.location.href = "login.html"; return; }
             document.getElementById("serviceInput").value = s;
             document.getElementById("modalServiceTitle").innerText = s;
             document.getElementById("custName").value = currentUser.full_name;
             document.getElementById("custPhone").value = currentUser.phone;
             document.getElementById("bookingModal").classList.add("active");
         }
-
-        function closeBooking() {
-            document.getElementById("bookingModal").classList.remove("active");
-        }
+        function closeBooking() { document.getElementById("bookingModal").classList.remove("active"); }
 
         document.getElementById("bookingForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const btn = document.getElementById("confirmBtn");
-            btn.innerText = "BOOKING...";
-            btn.disabled = true;
+            btn.innerText = "BOOKING..."; btn.disabled = true;
             try {
                 const res = await fetch(API_URL, {
                     method: "POST",
@@ -240,18 +209,12 @@
                         service_date: document.getElementById("serviceDate").value
                     })
                 });
-                if (res.ok) {
-                    alert("Appointment Booked Successfully!");
-                    document.getElementById("bookingForm").reset();
-                    closeBooking();
-                } else {
-                    alert("Booking failed.");
-                }
-            } catch (err) {
-                alert("Server waking up! Wait 15 seconds and click Confirm again.");
+                if (res.ok) { alert("Appointment Booked Successfully!"); document.getElementById("bookingForm").reset(); closeBooking(); }
+                else { alert("Booking failed."); }
+            } catch {
+                alert("Server offline or waking up. Check the status dot at the top right.");
             } finally {
-                btn.innerText = "CONFIRM APPOINTMENT";
-                btn.disabled = false;
+                btn.innerText = "CONFIRM APPOINTMENT"; btn.disabled = false;
             }
         });
     </script>
