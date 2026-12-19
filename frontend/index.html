@@ -3,133 +3,337 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Automotiv - Car Detailing & Painting Bardoli</title>
+  <title>Automotiv — Luxury Car Detailing & Painting | Bardoli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0b0d;
-      --card: #151518;
-      --border: #27272c;
+      --bg: #070709;
+      --bg-alt: #0e0e12;
+      --card: #141419;
+      --border: #25252d;
       --accent: #f5b915;
+      --accent-glow: rgba(245, 185, 21, 0.25);
       --accent-hover: #e0a60c;
-      --text: #f3f4f6;
+      --text: #f5f5f7;
       --muted: #9ca3af;
-      --green: #16a34a;
-      --red: #dc2626;
+      --green: #22c55e;
+      --whatsapp: #25d366;
+      --red: #ef4444;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .logo { font-family: 'Montserrat', sans-serif; }
 
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Header */
     header {
       position: sticky; top: 0; z-index: 100;
       display: flex; justify-content: space-between; align-items: center;
-      padding: 1rem 5%; background: rgba(11, 11, 13, 0.92);
-      border-bottom: 1px solid var(--border); backdrop-filter: blur(8px);
+      padding: 0.95rem 5%;
+      background: rgba(7, 7, 9, 0.88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      transition: 0.3s;
     }
-    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; color: var(--accent); text-decoration: none; }
-    nav { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: 0.2s; }
-    nav a:hover { color: var(--text); }
+    .logo {
+      font-size: 1.45rem; font-weight: 900; letter-spacing: 1.5px;
+      color: var(--text); text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    nav { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; }
+    nav a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
 
+    /* Buttons */
     .btn {
-      display: inline-block; padding: 0.65rem 1.35rem; border-radius: 8px;
-      font-weight: 600; font-size: 0.95rem; cursor: pointer; text-decoration: none;
-      border: none; transition: 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 0.72rem 1.45rem; border-radius: 8px;
+      font-weight: 700; font-size: 0.92rem; cursor: pointer; text-decoration: none;
+      border: none; transition: all 0.25s ease;
     }
-    .btn-primary { background: var(--accent); color: #111; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: var(--accent); color: #09090b;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(245, 185, 21, 0.38);
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.03); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent); color: var(--accent); transform: translateY(-2px);
+    }
+    .btn-whatsapp {
+      background: var(--whatsapp); color: #052e16;
+      box-shadow: 0 4px 18px rgba(37, 211, 102, 0.28);
+    }
+    .btn-whatsapp:hover {
+      background: #1ebe5d; transform: translateY(-2px);
+    }
 
+    /* Status Badge */
     .status-badge {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.8rem;
-      background: #1f2937; color: var(--muted); border: 1px solid var(--border);
+      padding: 0.32rem 0.8rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      background: #18181b; color: var(--muted); border: 1px solid var(--border);
     }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #6b7280; }
-    .status-badge.online { color: #86efac; border-color: rgba(22, 163, 74, 0.4); }
-    .status-badge.online .status-dot { background: var(--green); }
-    .status-badge.offline { color: #fca5a5; border-color: rgba(220, 38, 38, 0.4); }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #6b7280;
+    }
+    .status-badge.online { color: #86efac; border-color: rgba(34, 197, 94, 0.4); }
+    .status-badge.online .status-dot {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s infinite;
+    }
+    .status-badge.offline { color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
     .status-badge.offline .status-dot { background: var(--red); }
 
-    .hero {
-      padding: 5rem 5% 4rem; text-align: center;
-      background: radial-gradient(circle at top, rgba(245, 185, 21, 0.12), transparent 60%);
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
     }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; margin-bottom: 1rem; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center;
+      padding: 5rem 5%;
+      background:
+        linear-gradient(to bottom, rgba(7,7,9,0.72), rgba(7,7,9,0.96)),
+        url('https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    }
+    .hero-tag {
+      display: inline-block;
+      padding: 0.35rem 1rem; border-radius: 999px;
+      background: rgba(245, 185, 21, 0.14); border: 1px solid rgba(245, 185, 21, 0.4);
+      color: var(--accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 1.25rem;
+      animation: fadeDown 0.7s ease forwards;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+      font-weight: 900; line-height: 1.1; max-width: 900px;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.8s ease forwards;
+    }
     .hero h1 span { color: var(--accent); }
-    .hero p { max-width: 650px; margin: 0 auto 2rem; color: var(--muted); font-size: 1.05rem; }
-    .hero-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .hero p {
+      max-width: 660px; color: #d1d5db; font-size: 1.08rem; margin-bottom: 2.2rem;
+      animation: fadeUp 1s ease forwards;
+    }
+    .hero-actions {
+      display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 1.15s ease forwards;
+    }
 
-    section { padding: 4rem 5%; }
-    .section-title { font-size: 1.9rem; font-weight: 700; margin-bottom: 0.5rem; text-align: center; }
-    .section-sub { color: var(--muted); text-align: center; margin-bottom: 2.5rem; }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
+    /* Stats Strip */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem; padding: 2.2rem 5%;
+      background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-num { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 900; color: var(--accent); }
+    .stat-label { color: var(--muted); font-size: 0.9rem; }
+
+    /* Sections */
+    section { padding: 4.5rem 5%; }
+    .alt-bg { background: var(--bg-alt); }
+    .section-title { font-size: clamp(1.7rem, 3.2vw, 2.35rem); font-weight: 800; text-align: center; margin-bottom: 0.5rem; }
+    .section-title span { color: var(--accent); }
+    .section-sub { color: var(--muted); text-align: center; max-width: 620px; margin: 0 auto 2.8rem; }
+
+    /* Before / After Slider */
+    .ba-wrapper {
+      max-width: 920px; margin: 0 auto;
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+      position: relative;
+      aspect-ratio: 16 / 9;
+      user-select: none;
+      touch-action: none;
+      background: #000;
+    }
+    .ba-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-before-img {
+      /* Simulated dull/faded before look */
+      filter: grayscale(65%) brightness(0.68) contrast(0.85) blur(0.4px);
+    }
+    .ba-after-wrap {
+      position: absolute; inset: 0; width: 50%; overflow: hidden;
+      border-right: 3px solid var(--accent);
+    }
+    .ba-after-wrap .ba-img {
+      width: 100%; height: 100%; object-fit: cover;
+      max-width: none;
+    }
+    .ba-label {
+      position: absolute; top: 16px; padding: 0.35rem 0.85rem;
+      background: rgba(0,0,0,0.72); color: #fff; font-weight: 700; font-size: 0.78rem;
+      letter-spacing: 1px; border-radius: 6px; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.15); pointer-events: none;
+    }
+    .ba-label.before { left: 16px; }
+    .ba-label.after { right: 16px; color: var(--accent); border-color: rgba(245,185,21,0.45); }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--accent); color: #111;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.1rem;
+      box-shadow: 0 0 20px rgba(0,0,0,0.65);
+      pointer-events: none;
+    }
+
+    /* Services & Packages Grid */
     .grid {
-      display: grid; gap: 1.5rem;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      display: grid; gap: 1.6rem;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     }
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column;
-      justify-content: space-between; gap: 1rem;
+      border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .card h3 { color: var(--accent); font-size: 1.2rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-    .price { font-size: 1.5rem; font-weight: 800; color: var(--text); }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    }
+    .card-img { width: 100%; height: 185px; object-fit: cover; transition: transform 0.45s ease; }
+    .card:hover .card-img { transform: scale(1.05); }
+    .card-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 1rem; }
+    .card h3 { color: var(--accent); font-size: 1.2rem; margin-bottom: 0.4rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .price { font-family: 'Montserrat', sans-serif; font-size: 1.75rem; font-weight: 800; color: var(--text); margin: 0.4rem 0; }
+    .pkg-featured { border-color: var(--accent); box-shadow: 0 0 30px rgba(245, 185, 21, 0.12); }
 
+    /* FAQ */
     .faq-item {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.2rem; margin-bottom: 1rem; max-width: 800px; margin-inline: auto;
+      border-radius: 10px; padding: 1.25rem 1.4rem; margin-bottom: 1rem;
+      max-width: 820px; margin-inline: auto;
+      transition: border-color 0.2s;
     }
-    .faq-item h4 { margin-bottom: 0.4rem; color: var(--accent); }
-    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+    .faq-item:hover { border-color: var(--accent); }
+    .faq-item h4 { color: var(--accent); margin-bottom: 0.35rem; font-size: 1.02rem; }
+    .faq-item p { color: var(--muted); font-size: 0.94rem; }
 
+    /* Footer */
     footer {
-      text-align: center; padding: 2rem 5%; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.9rem;
+      text-align: center; padding: 2.5rem 5%;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.9rem; background: var(--bg);
     }
 
-    /* Booking Modal */
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 24px; z-index: 150;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--whatsapp); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45);
+      text-decoration: none;
+      transition: transform 0.25s ease;
+      animation: waPulse 2.5s infinite;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
-      display: none; align-items: center; justify-content: center; z-index: 200; padding: 1rem;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+      display: none; align-items: center; justify-content: center;
+      z-index: 200; padding: 1rem; backdrop-filter: blur(5px);
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      width: 100%; max-width: 440px; padding: 1.75rem; position: relative;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; width: 100%; max-width: 450px; padding: 1.9rem;
+      position: relative; animation: modalPop 0.25s ease;
     }
-    .modal h2 { color: var(--accent); text-align: center; margin-bottom: 1.2rem; }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal h2 { color: var(--accent); text-align: center; margin-bottom: 1.25rem; }
     .close-btn {
-      position: absolute; top: 12px; right: 14px; background: none; border: none;
-      color: var(--muted); font-size: 1.4rem; cursor: pointer;
+      position: absolute; top: 14px; right: 16px;
+      background: none; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer;
     }
     .form-group { margin-bottom: 0.95rem; }
     .form-group input, .form-group select {
-      width: 100%; padding: 0.75rem 0.9rem; border-radius: 8px;
-      background: #0d0d10; border: 1px solid var(--border); color: var(--text);
+      width: 100%; padding: 0.78rem 0.95rem; border-radius: 8px;
+      background: #09090b; border: 1px solid var(--border); color: var(--text);
       font-size: 0.95rem;
     }
     .form-group input:focus, .form-group select:focus {
       outline: none; border-color: var(--accent);
     }
-    #bookingMsg {
-      margin-top: 0.85rem; text-align: center; font-size: 0.9rem; font-weight: 500;
-    }
+    #bookingMsg { margin-top: 0.9rem; text-align: center; font-size: 0.9rem; font-weight: 600; }
     .msg-ok { color: #86efac; }
     .msg-err { color: #fca5a5; }
+    #waConfirmBtn { display: none; width: 100%; margin-top: 0.85rem; }
   </style>
 </head>
 <body>
 
+  <!-- Header -->
   <header>
-    <a href="#" class="logo">AUTO MOTIV</a>
+    <a href="#" class="logo">AUTO<span>MOTIV</span></a>
     <nav>
+      <a href="#before-after">Before/After</a>
       <a href="#services">Services</a>
       <a href="#packages">Packages</a>
-      <a href="#about">About</a>
       <a href="#faq">FAQ</a>
       <a href="admin.html">Admin</a>
       <span id="serverStatus" class="status-badge">
@@ -139,115 +343,193 @@
     </nav>
   </header>
 
+  <!-- Hero -->
   <section class="hero">
-    <h1>Premium Car <span>Detailing & Painting</span> in Bardoli</h1>
-    <p>Factory-grade denting, dust-free paint booth finishes, self-healing PPF, ceramic coating, and complete periodic servicing for your car.</p>
+    <span class="hero-tag">Bardoli's #1 Detailing & Paint Studio</span>
+    <h1>Showroom Finish. <span>Zero Compromise.</span></h1>
+    <p>Factory-grade denting, dust-free paint booth finishes, self-healing TPU PPF, ceramic coating, and complete periodic servicing for your prized drive.</p>
     <div class="hero-actions">
       <button class="btn btn-primary" onclick="openBookingModal('')">Book Your Slot</button>
-      <a class="btn btn-outline" href="https://wa.me/917984651607?text=Hi%20Automotiv%2C%20mujhe%20car%20service%20ya%20detailing%20ka%20quote%20chahiye.%20Meri%20car%20ka%20model%20hai%3A%20" target="_blank" rel="noopener">WhatsApp Quote</a>
+      <a class="btn btn-whatsapp" href="https://wa.me/917984651607?text=Hi%20Automotiv%2C%20mujhe%20car%20service%20ya%20detailing%20ka%20quote%20chahiye.%20Meri%20car%20ka%20model%20hai%3A%20" target="_blank" rel="noopener">
+        WhatsApp Quote
+      </a>
     </div>
   </section>
 
+  <!-- Stats -->
+  <div class="stats reveal">
+    <div>
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Cars Detailed</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Dust-Free Paint Booth</div>
+    </div>
+    <div>
+      <div class="stat-num">5 Yr</div>
+      <div class="stat-label">PPF & Ceramic Warranty</div>
+    </div>
+    <div>
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Bardoli Customer Rating</div>
+    </div>
+  </div>
+
+  <!-- Before / After Slider -->
+  <section id="before-after" class="alt-bg">
+    <h2 class="section-title reveal">See The <span>Transformation</span></h2>
+    <p class="section-sub reveal">Drag the slider left or right to compare oxidized dull paint vs our mirror-gloss ceramic & paint restoration.</p>
+    <div class="ba-wrapper reveal" id="baSlider">
+      <!-- Before (dull filtered) -->
+      <img class="ba-img ba-before-img" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=85" alt="Before Detailing" />
+      <span class="ba-label before">Before</span>
+      <!-- After (full gloss) -->
+      <div class="ba-after-wrap" id="baAfterWrap">
+        <img class="ba-img" id="baAfterImg" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=85" alt="After Detailing" />
+      </div>
+      <span class="ba-label after">After</span>
+      <div class="ba-handle" id="baHandle">&#8596;</div>
+    </div>
+  </section>
+
+  <!-- Services -->
   <section id="services">
-    <h2 class="section-title">Our Services</h2>
-    <p class="section-sub">Choose a service and book your slot online in seconds.</p>
+    <h2 class="section-title reveal">Our <span>Services</span></h2>
+    <p class="section-sub reveal">Select a service to book your slot directly or chat with us on WhatsApp.</p>
     <div class="grid">
-      <div class="card">
-        <div>
-          <h3>Denting & Painting</h3>
-          <p>Precision panel beating, computerized color matching, and dust-free booth paint finish.</p>
+      <div class="card reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=800&q=80" alt="Denting & Painting" />
+        <div class="card-body">
+          <div>
+            <h3>Denting & Painting</h3>
+            <p>Precision panel beating, computerized color matching, and dust-free booth finish.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openBookingModal('Denting & Painting')">Book Denting & Painting</button>
         </div>
-        <button class="btn btn-primary" onclick="openBookingModal('Denting & Painting')">Book Denting & Painting</button>
       </div>
-      <div class="card">
-        <div>
-          <h3>Paint Protection Film (PPF)</h3>
-          <p>Self-healing TPU film protection against stone chips, swirls, and UV damage.</p>
+
+      <div class="card reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80" alt="Paint Protection Film" />
+        <div class="card-body">
+          <div>
+            <h3>Paint Protection Film (PPF)</h3>
+            <p>Self-healing TPU film shielding your car from stone chips, swirls, and UV rays.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openBookingModal('Paint Protection Film (PPF)')">Book PPF</button>
         </div>
-        <button class="btn btn-primary" onclick="openBookingModal('Paint Protection Film (PPF)')">Book PPF</button>
       </div>
-      <div class="card">
-        <div>
-          <h3>Ceramic Coating</h3>
-          <p>Hydrophobic glass coating for deep mirror gloss and effortless dirt & water beading.</p>
+
+      <div class="card reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80" alt="Ceramic Coating" />
+        <div class="card-body">
+          <div>
+            <h3>Ceramic Coating</h3>
+            <p>9H hydrophobic glass coating for deep mirror shine and effortless cleaning.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openBookingModal('Ceramic Coating')">Book Ceramic Coating</button>
         </div>
-        <button class="btn btn-primary" onclick="openBookingModal('Ceramic Coating')">Book Ceramic Coating</button>
       </div>
-      <div class="card">
-        <div>
-          <h3>Interior Detailing</h3>
-          <p>Deep steam cleaning, leather conditioning, odor elimination, and dashboard UV protection.</p>
+
+      <div class="card reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=800&q=80" alt="Interior Detailing" />
+        <div class="card-body">
+          <div>
+            <h3>Interior Detailing</h3>
+            <p>Deep steam sanitization, leather conditioning, and dashboard UV protection.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openBookingModal('Interior Detailing')">Book Interior Detailing</button>
         </div>
-        <button class="btn btn-primary" onclick="openBookingModal('Interior Detailing')">Book Interior Detailing</button>
       </div>
-      <div class="card">
-        <div>
-          <h3>Periodic Service</h3>
-          <p>Engine oil & filter change, brake inspection, coolant check, and complete 40-point checkup.</p>
+
+      <div class="card reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80" alt="Periodic Service" />
+        <div class="card-body">
+          <div>
+            <h3>Periodic Service</h3>
+            <p>Oil & filter change, brake check, coolant top-up, and full 40-point inspection.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openBookingModal('Periodic Service')">Book Periodic Service</button>
         </div>
-        <button class="btn btn-primary" onclick="openBookingModal('Periodic Service')">Book Periodic Service</button>
       </div>
-      <div class="card">
-        <div>
-          <h3>Custom Paint Job</h3>
-          <p>Full-body color transformation, dual-tone roofs, alloy painting, and matte/metallic finishes.</p>
+
+      <div class="card reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80" alt="Custom Paint Job" />
+        <div class="card-body">
+          <div>
+            <h3>Custom Paint Job</h3>
+            <p>Full-body color change, dual-tone roofs, alloy painting, and matte finishes.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openBookingModal('Custom Paint Job')">Book Custom Paint</button>
         </div>
-        <button class="btn btn-primary" onclick="openBookingModal('Custom Paint Job')">Book Custom Paint</button>
       </div>
     </div>
   </section>
 
-  <section id="packages">
-    <h2 class="section-title">Popular Packages</h2>
-    <p class="section-sub">Transparent pricing with no hidden charges.</p>
+  <!-- Packages -->
+  <section id="packages" class="alt-bg">
+    <h2 class="section-title reveal">Transparent <span>Packages</span></h2>
+    <p class="section-sub reveal">Honest pricing with no hidden surprises.</p>
     <div class="grid">
-      <div class="card">
-        <div>
-          <h3>Essential Wash & Gloss</h3>
-          <div class="price">₹1,499</div>
-          <p>Foam wash, interior vacuum, dashboard polish, tyre dressing, and quick wax coat.</p>
+      <div class="card reveal">
+        <div class="card-body">
+          <div>
+            <h3>Essential Wash & Gloss</h3>
+            <div class="price">₹1,499</div>
+            <p>Foam wash, interior vacuum, dashboard polish, tyre dressing, and quick wax coat.</p>
+          </div>
+          <button class="btn btn-outline" onclick="openBookingModal('Essential Wash & Gloss')">Select Package</button>
         </div>
-        <button class="btn btn-outline" onclick="openBookingModal('Essential Wash & Gloss')">Select Package</button>
       </div>
-      <div class="card">
-        <div>
-          <h3>Pro Detailing Combo</h3>
-          <div class="price">₹5,999</div>
-          <p>1-stage paint correction, full interior steam detailing, and 6-month sealant protection.</p>
+
+      <div class="card pkg-featured reveal">
+        <div class="card-body">
+          <div>
+            <h3>Pro Detailing Combo</h3>
+            <div class="price">₹5,999</div>
+            <p>1-stage paint correction, full interior steam detailing, and 6-month sealant protection.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openBookingModal('Pro Detailing Combo')">Select Popular Package</button>
         </div>
-        <button class="btn btn-primary" onclick="openBookingModal('Pro Detailing Combo')">Select Package</button>
       </div>
-      <div class="card">
-        <div>
-          <h3>Complete PPF / Ceramic</h3>
-          <div class="price">₹24,999+</div>
-          <p>Multi-year warranty paint protection with certified application and annual maintenance check.</p>
+
+      <div class="card reveal">
+        <div class="card-body">
+          <div>
+            <h3>Complete PPF / Ceramic</h3>
+            <div class="price">₹24,999+</div>
+            <p>Multi-year warranty paint protection with certified application and annual checkup.</p>
+          </div>
+          <button class="btn btn-outline" onclick="openBookingModal('Paint Protection Film (PPF)')">Select Package</button>
         </div>
-        <button class="btn btn-outline" onclick="openBookingModal('Paint Protection Film (PPF)')">Select Package</button>
       </div>
     </div>
   </section>
 
-  <section id="about">
-    <h2 class="section-title">About Automotiv</h2>
-    <p class="section-sub">Built for car enthusiasts who care about showroom perfection — right here in Bardoli, Gujarat.</p>
-  </section>
-
+  <!-- FAQ -->
   <section id="faq">
-    <h2 class="section-title">Frequently Asked Questions</h2>
-    <div class="faq-item">
-      <h4>How long does a full service take?</h4>
-      <p>Periodic service and interior detailing usually take 1 day. Denting, painting, and PPF take 2–4 days depending on the car's condition.</p>
+    <h2 class="section-title reveal">Frequently Asked <span>Questions</span></h2>
+    <p class="section-sub reveal">Everything you need to know before dropping off your car.</p>
+    <div class="faq-item reveal">
+      <h4>How long does a service or detailing job take?</h4>
+      <p>Periodic service and interior detailing finish in 1 day. Denting, painting, and PPF take 2–4 days depending on condition.</p>
     </div>
-    <div class="faq-item">
-      <h4>Do you provide a WhatsApp estimate before starting?</h4>
-      <p>Yes! Click the "WhatsApp Quote" button above, send your car model and photos, and we will share an instant quote.</p>
+    <div class="faq-item reveal">
+      <h4>Can I get an instant estimate on WhatsApp?</h4>
+      <p>Yes! Tap any WhatsApp button, share your car model and photos, and our team will reply with an exact quote.</p>
     </div>
   </section>
 
   <footer>
-    &copy; 2026 Automotiv Car Detailing & Painting, Bardoli. All rights reserved.
+    &copy; 2026 Automotiv Car Detailing & Painting, Bardoli, Gujarat. All rights reserved.
   </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="wa-float" href="https://wa.me/917984651607?text=Hi%20Automotiv%2C%20mujhe%20car%20service%20ya%20detailing%20ka%20quote%20chahiye." target="_blank" rel="noopener" title="Chat on WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.47 0 .12 5.35.12 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.47-8.41zm-8.47 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.84-9.9 9.84zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
 
   <!-- Booking Modal -->
   <div id="bookingModal" class="modal-backdrop">
@@ -256,7 +538,7 @@
       <h2>Book Your Service</h2>
       <form id="bookingForm">
         <div class="form-group">
-          <input type="text" id="custName" placeholder="Your Name" required />
+          <input type="text" id="custName" placeholder="Your Full Name" required />
         </div>
         <div class="form-group">
           <input type="tel" id="custPhone" placeholder="Mobile Number (10 digits)" required />
@@ -272,6 +554,8 @@
             <option value="Interior Detailing">Interior Detailing</option>
             <option value="Periodic Service">Periodic Service</option>
             <option value="Custom Paint Job">Custom Paint Job</option>
+            <option value="Essential Wash & Gloss">Essential Wash & Gloss</option>
+            <option value="Pro Detailing Combo">Pro Detailing Combo</option>
           </select>
         </div>
         <div class="form-group">
@@ -279,13 +563,57 @@
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Booking</button>
         <div id="bookingMsg"></div>
+        <a id="waConfirmBtn" class="btn btn-whatsapp" target="_blank" rel="noopener">
+          Send Details on WhatsApp
+        </a>
       </form>
     </div>
   </div>
 
   <script>
     const API_BASE = "https://car-service-management.onrender.com";
+    const WA_NUMBER = "917984651607";
 
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Before / After Slider Logic
+    const baSlider = document.getElementById("baSlider");
+    const baAfterWrap = document.getElementById("baAfterWrap");
+    const baAfterImg = document.getElementById("baAfterImg");
+    const baHandle = document.getElementById("baHandle");
+
+    function syncAfterWidth() {
+      baAfterImg.style.width = baSlider.offsetWidth + "px";
+    }
+    window.addEventListener("resize", syncAfterWidth);
+    syncAfterWidth();
+
+    let isDragging = false;
+    function moveSlider(clientX) {
+      const rect = baSlider.getBoundingClientRect();
+      let x = clientX - rect.left;
+      if (x < 0) x = 0;
+      if (x > rect.width) x = rect.width;
+      const pct = (x / rect.width) * 100;
+      baAfterWrap.style.width = pct + "%";
+      baHandle.style.left = pct + "%";
+    }
+    baSlider.addEventListener("mousedown", (e) => { isDragging = true; moveSlider(e.clientX); });
+    window.addEventListener("mouseup", () => { isDragging = false; });
+    window.addEventListener("mousemove", (e) => { if (isDragging) moveSlider(e.clientX); });
+    baSlider.addEventListener("touchstart", (e) => { isDragging = true; moveSlider(e.touches[0].clientX); }, { passive: true });
+    window.addEventListener("touchend", () => { isDragging = false; });
+    window.addEventListener("touchmove", (e) => { if (isDragging) moveSlider(e.touches[0].clientX); }, { passive: true });
+
+    // Live Server Status
     async function checkServerStatus() {
       const badge = document.getElementById("serverStatus");
       try {
@@ -302,9 +630,11 @@
       }
     }
 
+    // Modal Controls
     function openBookingModal(serviceName) {
       document.getElementById("bookingModal").classList.add("open");
       document.getElementById("bookingMsg").textContent = "";
+      document.getElementById("waConfirmBtn").style.display = "none";
       if (serviceName) {
         const sel = document.getElementById("serviceType");
         for (const opt of sel.options) {
@@ -320,11 +650,14 @@
       document.getElementById("bookingModal").classList.remove("open");
     }
 
+    // Booking Submit + WhatsApp Integration
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = document.getElementById("bookingMsg");
+      const waBtn = document.getElementById("waConfirmBtn");
       msg.className = "";
       msg.textContent = "Submitting booking...";
+      waBtn.style.display = "none";
 
       const payload = {
         customer_name: document.getElementById("custName").value.trim(),
@@ -335,6 +668,11 @@
         status: "Pending"
       };
 
+      const waText = encodeURIComponent(
+        `Hi Automotiv! New Booking:\nName: ${payload.customer_name}\nPhone: ${payload.phone}\nCar: ${payload.car_model}\nService: ${payload.service}\nDate: ${payload.booking_date}`
+      );
+      waBtn.href = `https://wa.me/${WA_NUMBER}?text=${waText}`;
+
       try {
         const res = await fetch(`${API_BASE}/api/bookings`, {
           method: "POST",
@@ -344,7 +682,8 @@
 
         if (res.ok) {
           msg.className = "msg-ok";
-          msg.textContent = "Booking confirmed! We will contact you soon.";
+          msg.textContent = "Booking confirmed & saved! Send on WhatsApp for instant reply:";
+          waBtn.style.display = "inline-flex";
           document.getElementById("bookingForm").reset();
         } else {
           const errData = await res.json().catch(() => ({}));
