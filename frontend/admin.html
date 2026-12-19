@@ -59,12 +59,13 @@
         <th>Phone</th>
         <th>Car Model</th>
         <th>Service</th>
+        <th>Date</th>
         <th>Status</th>
         <th>Action</th>
       </tr>
     </thead>
     <tbody id="bookingsBody">
-      <tr><td colspan="7" class="empty">Loading bookings...</td></tr>
+      <tr><td colspan="8" class="empty">Loading bookings...</td></tr>
     </tbody>
   </table>
 
@@ -102,7 +103,7 @@
     function renderTable() {
       const body = document.getElementById("bookingsBody");
       if (!allBookings.length) {
-        body.innerHTML = `<tr><td colspan="7" class="empty">No bookings yet.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="8" class="empty">No bookings yet.</td></tr>`;
         return;
       }
       body.innerHTML = allBookings.map(b => `
@@ -112,6 +113,7 @@
           <td>${b.phone || "-"}</td>
           <td>${b.car_model || "-"}</td>
           <td>${b.service || "-"}</td>
+          <td>${b.booking_date || "-"}</td>
           <td>
             <select class="status-sel" onchange="updateStatus(${b.id}, this.value)">
               <option value="Pending" ${b.status === "Pending" ? "selected" : ""}>Pending</option>
