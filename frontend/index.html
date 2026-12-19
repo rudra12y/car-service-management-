@@ -4,8 +4,139 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Automotiv - Car Detailing & Paint Studio | Bardoli</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        body { background: #050505; color: #fff; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.4px; }
+
+        .top-bar { background: #0a0a0a; border-bottom: 1px solid #1c1c1c; padding: 8px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #ccc; flex-wrap: wrap; gap: 8px; }
+        .top-contact span { margin-right: 18px; }
+        .yellow-text { color: #f5b800; }
+        .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .btn-outline-sm { border: 1px solid #444; color: #fff; padding: 5px 12px; border-radius: 4px; text-decoration: none; font-size: 11px; font-weight: 600; background: transparent; cursor: pointer; }
+        .btn-outline-sm:hover { border-color: #f5b800; color: #f5b800; }
+        .btn-yellow-sm { background: #f5b800; color: #000; padding: 6px 14px; border-radius: 4px; text-decoration: none; font-size: 11px; font-weight: 800; border: none; cursor: pointer; }
+
+        .navbar { background: rgba(5,5,5,0.96); padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1a1a1a; position: sticky; top: 0; z-index: 1000; gap: 12px; }
+        .logo { font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 900; color: #fff; text-decoration: none; }
+        .logo span { background: #f5b800; color: #000; padding: 0 6px; border-radius: 3px; margin-right: 2px; }
+        .nav-menu { display: flex; list-style: none; gap: 22px; align-items: center; }
+        .nav-menu a { color: #e5e5e5; text-decoration: none; font-size: 13px; font-weight: 600; }
+        .nav-menu a:hover { color: #f5b800; }
+
+        .btn-yellow { background: #f5b800; color: #000 !important; padding: 11px 20px; border-radius: 5px; font-weight: 800; font-size: 13px; border: none; cursor: pointer; text-decoration: none; transition: 0.25s; display: inline-block; }
+        .btn-yellow:hover { background: #ffca28; transform: translateY(-2px); }
+        .btn-ghost { background: #141414; color: #fff; border: 1px solid #333; padding: 11px 18px; border-radius: 5px; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-ghost:hover { border-color: #f5b800; color: #f5b800; }
+
+        .hero-split { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; min-height: 500px; border-bottom: 1px solid #181818; background: radial-gradient(circle at top left, rgba(245,184,0,0.08), transparent 45%); }
+        .hero-left { padding: 50px 5% 50px 10%; }
+        .hero-left h1 { font-size: 52px; font-weight: 900; line-height: 1.03; margin-bottom: 16px; }
+        .hero-left h1 span { color: #f5b800; }
+        .hero-left p { color: #ccc; font-size: 15px; line-height: 1.65; margin-bottom: 24px; }
+        .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+        .hero-right { height: 100%; min-height: 500px; overflow: hidden; }
+        .hero-right img { width: 100%; height: 100%; object-fit: cover; display: block; mask-image: linear-gradient(to right, transparent 0%, black 22%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%); }
+
+        .section-pad { padding: 60px 5%; max-width: 1380px; margin: 0 auto; border-bottom: 1px solid #131313; }
+        .sec-heading { font-size: 36px; font-weight: 900; margin-bottom: 12px; }
+        .sec-sub { color: #aaa; font-size: 14px; margin-bottom: 26px; max-width: 780px; line-height: 1.65; }
+
+        .trust-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding-bottom: 26px; border-bottom: 1px solid #1a1a1a; margin-bottom: 24px; }
+        .trust-banner h2 { font-size: 36px; font-weight: 900; line-height: 1.1; }
+        .what-we-do p { color: #b8b8b8; font-size: 14px; line-height: 1.75; max-width: 920px; }
+
+        .service-toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; align-items: center; }
+        .filter-btn { background: #121212; color: #ddd; border: 1px solid #282828; padding: 8px 14px; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .filter-btn.active, .filter-btn:hover { background: #f5b800; color: #000; border-color: #f5b800; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+        @media (max-width: 1100px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 700px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-split { grid-template-columns: 1fr; }
+            .hero-right { min-height: 280px; }
+            .nav-menu { display: none; }
+        }
+
+        .srv-card { background: #161616; border: 1px solid #262626; border-radius: 12px; padding: 12px 12px 16px; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+        .srv-card:hover { background: #f5b800; border-color: #f5b800; transform: translateY(-6px); box-shadow: 0 12px 28px rgba(245, 184, 0, 0.25); }
+        .srv-img-box { position: relative; width: 100%; height: 185px; border-radius: 8px; overflow: hidden; margin-bottom: 12px; background: #111; }
+        .srv-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+        .srv-card:hover img { transform: scale(1.06); }
+        .srv-tag { position: absolute; left: 8px; bottom: 8px; background: rgba(5, 5, 5, 0.85); color: #f5b800; border: 1px solid rgba(245, 184, 0, 0.5); font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 4px; letter-spacing: 0.5px; pointer-events: none; z-index: 2; }
+        .srv-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .srv-title h4 { font-size: 13px; font-weight: 700; color: #fff; }
+        .srv-meta { font-size: 11px; color: #f5b800; margin-top: 6px; font-weight: 600; }
+        .srv-arrow { color: #f5b800; font-size: 18px; font-weight: 800; }
+        .srv-card:hover h4, .srv-card:hover .srv-arrow, .srv-card:hover .srv-meta { color: #000; }
+
+        .ba-video-stage { position: relative; width: 100%; max-width: 920px; margin: 0 auto; border-radius: 14px; overflow: hidden; border: 2px solid #f5b800; background: #080808; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75); }
+        .ba-canvas { display: block; width: 100%; height: 410px; }
+        .ba-hud { position: absolute; inset: 14px 16px auto 16px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 3; gap: 8px; flex-wrap: wrap; }
+        .ba-tag { background: rgba(5, 5, 5, 0.85); border: 1px solid rgba(245, 184, 0, 0.45); color: #f5b800; padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; }
+        .ba-controls { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+        @media (max-width: 700px) { .ba-canvas { height: 240px; } }
+
+        .comp-wrap { overflow-x: auto; margin-top: 10px; }
+        .comp-table { width: 100%; border-collapse: collapse; background: #0f0f0f; border: 1px solid #222; border-radius: 8px; overflow: hidden; }
+        .comp-table th, .comp-table td { padding: 14px 16px; border-bottom: 1px solid #222; text-align: left; font-size: 13px; }
+        .comp-table th { background: #1a1a1a; color: #f5b800; font-weight: 800; }
+        .comp-table td:first-child { font-weight: 700; color: #ddd; }
+
+        .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .pkg-card { background: #0f0f0f; border: 1px solid #252525; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+        .pkg-card.featured { border-color: #f5b800; box-shadow: 0 12px 30px rgba(245, 184, 0, 0.12); }
+        .pkg-price { font-family: 'Barlow Condensed', sans-serif; font-size: 38px; font-weight: 900; color: #f5b800; margin: 10px 0; }
+        .pkg-list { list-style: none; color: #bbb; font-size: 13px; line-height: 1.9; margin-bottom: 18px; }
+
+        .stats-social-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 25px; }
+        .stats-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .stat-card { background: #0f0f0f; border: 1px solid #222; border-radius: 10px; padding: 24px 15px; text-align: center; }
+        .stat-card h3 { font-size: 36px; color: #f5b800; }
+        .stat-card p { font-size: 12px; color: #aaa; }
+        .social-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .soc-card { border-radius: 10px; padding: 25px 15px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+        .soc-yt { background: linear-gradient(135deg, #ff1e1e, #990000); }
+        .soc-ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+        .soc-fb { background: linear-gradient(135deg, #1877f2, #0d47a1); }
+        .soc-card h3 { font-size: 28px; }
+        .soc-card p { font-size: 12px; }
+
+        .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+        .process-card { background: #0f0f0f; border: 1px solid #222; border-radius: 10px; padding: 24px 18px; text-align: center; }
+        .step-circle { width: 46px; height: 46px; background: #1c1808; border: 2px solid #f5b800; color: #f5b800; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; margin: 0 auto 14px; }
+        .process-card h4 { font-size: 15px; margin-bottom: 8px; }
+        .process-card p { font-size: 12px; color: #999; line-height: 1.6; }
+
+        .review-card { background: #0f0f0f; border: 1px solid #222; border-radius: 10px; padding: 20px; }
+        .review-card p { color: #ccc; font-size: 13px; line-height: 1.65; margin-bottom: 12px; }
+        .review-author { color: #f5b800; font-size: 12px; font-weight: 700; }
+
+        .faq-item { background: #0f0f0f; border: 1px solid #222; border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+        .faq-q { width: 100%; background: transparent; border: none; color: #fff; text-align: left; padding: 15px 18px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; }
+        .faq-a { display: none; padding: 0 18px 16px; color: #aaa; font-size: 13px; line-height: 1.65; }
+        .faq-item.open .faq-a { display: block; }
+
+        .status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: #1a1a1a; border: 1px solid #333; }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #888; }
+        .status-online .status-dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+        .status-offline .status-dot { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+        .status-waking .status-dot { background: #f5b800; }
+
+        .footer { background: #080808; padding: 45px 5% 30px; }
+        .footer-grid { max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
+        .footer h4 { color: #f5b800; margin-bottom: 12px; }
+        .footer p, .footer a { color: #999; font-size: 13px; line-height: 1.8; text-decoration: none; display: block; }
+
+        .input-dark { width: 100%; background: #141414; border: 1px solid #2a2a2a; padding: 12px 14px; border-radius: 6px; color: #fff; font-size: 13px; margin-bottom: 12px; }
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); justify-content: center; align-items: center; z-index: 2000; padding: 15px; }
+        .modal-overlay.active { display: flex; }
+        .cms-box { background: #0d0d0d; border: 1.5px solid #f5b800; border-radius: 10px; padding: 30px; width: 100%; max-width: 430px; position: relative; }
+        .close-modal { position: absolute; top: 10px; right: 16px; font-size: 26px; color: #888; cursor: pointer; }
+        @media (max-width: 900px) { .stats-social-grid, .social-boxes { grid-template-columns: 1fr; } }
+    </style>
 </head>
 <body>
     <div class="top-bar">
@@ -34,7 +165,7 @@
     </nav>
 
     <section class="hero-split">
-        <div class="hero-left" data-aos="fade-right">
+        <div class="hero-left">
             <h1>PAINT PROTECTION.<br><span>DETAILING.</span><br>CUSTOM PAINT JOBS.<br>ALL UNDER ONE ROOF.</h1>
             <p>Trust our master technicians at Damdod Road, Bardoli to bring back showroom clarity, mirror gloss, and long-term protection for your car.</p>
             <div class="hero-cta-row">
@@ -42,23 +173,23 @@
                 <a class="btn-ghost" target="_blank" href="https://wa.me/917984651607?text=Hi%20Automotiv%20Bardoli%2C%20I%20want%20a%20car%20detailing%20quote.">WhatsApp Quote</a>
             </div>
         </div>
-        <div class="hero-right" data-aos="fade-left">
-            <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1200&q=80" alt="Automotiv Bardoli Studio" onerror="this.style.display='none'">
+        <div class="hero-right">
+            <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1200&q=80" alt="Automotiv Bardoli Studio">
         </div>
     </section>
 
     <section class="section-pad" id="about">
-        <div class="trust-banner" data-aos="fade-up">
+        <div class="trust-banner">
             <h2>AT AUTOMOTIV, WE DON'T JUST FIX CARS –<br><span class="yellow-text">WE BUILD TRUST</span></h2>
             <div class="logo" style="font-size:38px;"><span>AUTO</span>MOTIV</div>
         </div>
-        <div class="what-we-do" data-aos="fade-up">
+        <div class="what-we-do">
             <p>Dust-controlled bays, color-matched booth painting, TPU self-healing PPF, and ceramic/graphene protection tailored for Gujarat highway and monsoon conditions.</p>
         </div>
     </section>
 
     <section class="section-pad" id="services">
-        <h2 class="sec-heading" data-aos="fade-right">CHOOSE FROM A RANGE OF <span class="yellow-text">PREMIUM SERVICES</span></h2>
+        <h2 class="sec-heading">CHOOSE FROM A RANGE OF <span class="yellow-text">PREMIUM SERVICES</span></h2>
         <p class="sec-sub">Filter by category and tap any service to lock your appointment slot.</p>
         <div class="service-toolbar">
             <button type="button" class="filter-btn active" onclick="filterServices('all', this)">All (10)</button>
@@ -69,8 +200,8 @@
 
         <div class="services-grid" id="servicesGrid">
             <div class="srv-card" data-cat="protection" onclick="openBooking('Paint Protection Film')">
-                <div class="srv-img-box" data-badge="TPU FILM" data-sub="Self-Healing Shield">
-                    <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=700&q=80" alt="Paint Protection Film" loading="lazy">
+                <div class="srv-img-box">
+                    <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=700&q=80" alt="Paint Protection Film">
                     <span class="srv-tag">TPU SHIELD</span>
                 </div>
                 <div class="srv-title"><h4>Paint Protection Film</h4><span class="srv-arrow">↗</span></div>
@@ -78,8 +209,8 @@
             </div>
 
             <div class="srv-card" data-cat="protection" onclick="openBooking('Ceramic & Graphene Coating')">
-                <div class="srv-img-box" data-badge="9H + GRAPHENE" data-sub="Hydrophobic Gloss">
-                    <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=700&q=80" alt="Ceramic & Graphene Coating" loading="lazy">
+                <div class="srv-img-box">
+                    <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=700&q=80" alt="Ceramic & Graphene Coating">
                     <span class="srv-tag">9H GLOSS</span>
                 </div>
                 <div class="srv-title"><h4>Ceramic & Graphene Coating</h4><span class="srv-arrow">↗</span></div>
@@ -87,8 +218,8 @@
             </div>
 
             <div class="srv-card" data-cat="paint" onclick="openBooking('Panel Painting')">
-                <div class="srv-img-box" data-badge="BOOTH MATCH" data-sub="Spot & Panel Cure">
-                    <img src="https://images.pexels.com/photos/6873088/pexels-photo-6873088.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Panel Painting" loading="lazy">
+                <div class="srv-img-box">
+                    <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=700&q=80" alt="Panel Painting">
                     <span class="srv-tag">PANEL CURE</span>
                 </div>
                 <div class="srv-title"><h4>Panel Painting</h4><span class="srv-arrow">↗</span></div>
@@ -96,8 +227,8 @@
             </div>
 
             <div class="srv-card" data-cat="paint" onclick="openBooking('Full Body Painting')">
-                <div class="srv-img-box" data-badge="OEM RESPRAY" data-sub="Clear Coat Finish">
-                    <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=700&q=80" alt="Full Body Painting" loading="lazy">
+                <div class="srv-img-box">
+                    <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=700&q=80" alt="Full Body Painting">
                     <span class="srv-tag">FULL BODY</span>
                 </div>
                 <div class="srv-title"><h4>Full Body Painting</h4><span class="srv-arrow">↗</span></div>
@@ -105,8 +236,8 @@
             </div>
 
             <div class="srv-card" data-cat="cabin" onclick="openBooking('Insurance / Accidental Repair')">
-                <div class="srv-img-box" data-badge="BODYSHOP" data-sub="Dent & Claim Desk">
-                    <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=700&q=80" alt="Insurance / Accidental Repair" loading="lazy">
+                <div class="srv-img-box">
+                    <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=700&q=80" alt="Insurance / Accidental Repair">
                     <span class="srv-tag">REPAIR BAY</span>
                 </div>
                 <div class="srv-title"><h4>Insurance / Accidental Repair</h4><span class="srv-arrow">↗</span></div>
@@ -114,24 +245,17 @@
             </div>
 
             <div class="srv-card" data-cat="cabin" onclick="openBooking('Sound Damping')">
-                <div class="srv-img-box" data-badge="ACOUSTIC" data-sub="Door & Floor Mat">
-                    <div class="srv-fallback-visual">
-                        <svg width="150" height="54" viewBox="0 0 150 54" fill="none">
-                            <path d="M5 27 Q20 6 35 27 T65 27 T95 27 T125 27 T145 27" stroke="#f5b800" stroke-width="3"/>
-                            <rect x="52" y="10" width="46" height="34" rx="5" fill="#121212" stroke="#f5b800" stroke-width="1.5"/>
-                        </svg>
-                        <span>ACOUSTIC DAMPING</span>
-                        <small>Road Noise & Cabin Isolation</small>
-                    </div>
-                    <span class="srv-tag">QUIET CABIN</span>
+                <div class="srv-img-box">
+                    <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=700&q=80" alt="Sound Damping">
+                    <span class="srv-tag">ACOUSTIC</span>
                 </div>
                 <div class="srv-title"><h4>Sound Damping</h4><span class="srv-arrow">↗</span></div>
                 <div class="srv-meta">Road noise • Bass clarity</div>
             </div>
 
             <div class="srv-card" data-cat="protection" onclick="openBooking('Safety Glazing Film')">
-                <div class="srv-img-box" data-badge="GLASS GUARD" data-sub="Shatter & UV Cut">
-                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=700&q=80" alt="Safety Glazing Film" loading="lazy">
+                <div class="srv-img-box">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=700&q=80" alt="Safety Glazing Film">
                     <span class="srv-tag">UV SHIELD</span>
                 </div>
                 <div class="srv-title"><h4>Safety Glazing Film</h4><span class="srv-arrow">↗</span></div>
@@ -139,8 +263,8 @@
             </div>
 
             <div class="srv-card" data-cat="protection" onclick="openBooking('Sunroof Protection Film')">
-                <div class="srv-img-box" data-badge="IR BLOCK" data-sub="Heat Rejection Film">
-                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767470?auto=format&fit=crop&w=700&q=80" alt="Sunroof Protection Film" loading="lazy">
+                <div class="srv-img-box">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767470?auto=format&fit=crop&w=700&q=80" alt="Sunroof Protection Film">
                     <span class="srv-tag">HEAT CUT</span>
                 </div>
                 <div class="srv-title"><h4>Sunroof Protection Film</h4><span class="srv-arrow">↗</span></div>
@@ -148,8 +272,8 @@
             </div>
 
             <div class="srv-card" data-cat="paint" onclick="openBooking('Vinyl Wrap')">
-                <div class="srv-img-box" data-badge="SATIN / GLOSS" data-sub="Color Change Wrap">
-                    <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=700&q=80" alt="Vinyl Wrap" loading="lazy">
+                <div class="srv-img-box">
+                    <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=700&q=80" alt="Vinyl Wrap">
                     <span class="srv-tag">CUSTOM WRAP</span>
                 </div>
                 <div class="srv-title"><h4>Vinyl Wrap</h4><span class="srv-arrow">↗</span></div>
@@ -157,8 +281,8 @@
             </div>
 
             <div class="srv-card" data-cat="cabin" onclick="openBooking('Miscellaneous')">
-                <div class="srv-img-box" data-badge="DETAILING" data-sub="Restore & Care">
-                    <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=700&q=80" alt="Miscellaneous" loading="lazy">
+                <div class="srv-img-box">
+                    <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=700&q=80" alt="Miscellaneous">
                     <span class="srv-tag">CUSTOM BAY</span>
                 </div>
                 <div class="srv-title"><h4>Miscellaneous</h4><span class="srv-arrow">↗</span></div>
@@ -168,9 +292,9 @@
     </section>
 
     <section class="section-pad" id="before-after">
-        <h2 class="sec-heading" data-aos="fade-up">BEFORE & <span class="yellow-text">AFTER VIDEO ANIMATION</span></h2>
-        <p class="sec-sub">Continuous animated polish-sweep loop showing scratch removal transitioning into ceramic gloss (zero static photos).</p>
-        <div class="ba-video-stage" data-aos="zoom-in">
+        <h2 class="sec-heading">BEFORE & <span class="yellow-text">AFTER VIDEO ANIMATION</span></h2>
+        <p class="sec-sub">Continuous animated polish-sweep loop showing scratch removal transitioning into ceramic gloss.</p>
+        <div class="ba-video-stage">
             <div class="ba-hud">
                 <span class="ba-tag">● LIVE ANIMATION</span>
                 <span class="ba-tag" id="baPhaseLabel">BEFORE DETAILING</span>
@@ -184,8 +308,8 @@
     </section>
 
     <section class="section-pad" id="compare">
-        <h2 class="sec-heading" data-aos="fade-up">PPF vs CERAMIC vs <span class="yellow-text">GRAPHENE</span></h2>
-        <div class="comp-wrap" data-aos="fade-up">
+        <h2 class="sec-heading">PPF vs CERAMIC vs <span class="yellow-text">GRAPHENE</span></h2>
+        <div class="comp-wrap">
             <table class="comp-table">
                 <thead>
                     <tr>
@@ -249,7 +373,7 @@
     </section>
 
     <section class="section-pad">
-        <div class="stats-social-grid" data-aos="fade-up">
+        <div class="stats-social-grid">
             <div class="stats-boxes">
                 <div class="stat-card"><h3>1,000+</h3><p>Happy Customers</p></div>
                 <div class="stat-card"><h3>20,000+</h3><p>Hours of Work</p></div>
@@ -322,25 +446,11 @@
         </div>
     </div>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ duration: 600, once: true });
-
         const BASE_HOST = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
             ? "http://127.0.0.1:5000"
             : "https://car-service-management-backend.onrender.com";
         const API_URL = `${BASE_HOST}/api/bookings`;
-
-        document.querySelectorAll("#servicesGrid .srv-img-box img").forEach((img) => {
-            img.addEventListener("error", () => {
-                const box = img.parentElement;
-                const badge = box.dataset.badge || img.alt || "Service";
-                const sub = box.dataset.sub || "Automotiv Studio";
-                const tag = box.querySelector(".srv-tag");
-                box.innerHTML = `<div class="srv-fallback-visual"><span>${badge}</span><small>${sub}</small></div>`;
-                if (tag) box.appendChild(tag);
-            });
-        });
 
         function filterServices(cat, btn) {
             document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -359,12 +469,8 @@
         let baPausedOffset = 0;
 
         function drawCarSilhouette(ctx, w, h, isGloss) {
-            const cx = w * 0.5;
-            const cy = h * 0.62;
-            const scale = Math.min(w / 920, h / 410);
-            ctx.save();
-            ctx.translate(cx, cy);
-            ctx.scale(scale, scale);
+            const cx = w * 0.5, cy = h * 0.62, scale = Math.min(w / 920, h / 410);
+            ctx.save(); ctx.translate(cx, cy); ctx.scale(scale, scale);
 
             ctx.fillStyle = isGloss ? "#111318" : "#181818";
             ctx.fillRect(-460, 58, 920, 130);
@@ -375,30 +481,18 @@
             ctx.lineTo(285, 2); ctx.lineTo(295, 52); ctx.closePath();
 
             const bodyGrad = ctx.createLinearGradient(0, -100, 0, 60);
-            if (isGloss) {
-                bodyGrad.addColorStop(0, "#262b33");
-                bodyGrad.addColorStop(0.5, "#f5b800");
-                bodyGrad.addColorStop(1, "#121417");
-            } else {
-                bodyGrad.addColorStop(0, "#3a3a3a");
-                bodyGrad.addColorStop(1, "#222222");
-            }
+            if (isGloss) { bodyGrad.addColorStop(0, "#262b33"); bodyGrad.addColorStop(0.5, "#f5b800"); bodyGrad.addColorStop(1, "#121417"); }
+            else { bodyGrad.addColorStop(0, "#3a3a3a"); bodyGrad.addColorStop(1, "#222222"); }
             ctx.fillStyle = bodyGrad; ctx.fill();
 
             ctx.fillStyle = isGloss ? "#0b0e14" : "#2c2c2c";
-            ctx.beginPath();
-            ctx.moveTo(-112, -78); ctx.lineTo(-16, -78); ctx.lineTo(-16, -20); ctx.lineTo(-175, -20);
-            ctx.closePath(); ctx.fill();
-
-            ctx.beginPath();
-            ctx.moveTo(4, -78); ctx.lineTo(76, -78); ctx.lineTo(154, -20); ctx.lineTo(4, -20);
-            ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(-112, -78); ctx.lineTo(-16, -78); ctx.lineTo(-16, -20); ctx.lineTo(-175, -20); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(4, -78); ctx.lineTo(76, -78); ctx.lineTo(154, -20); ctx.lineTo(4, -20); ctx.closePath(); ctx.fill();
 
             [-175, 178].forEach((wx) => {
                 ctx.beginPath(); ctx.arc(wx, 54, 48, 0, Math.PI * 2);
                 ctx.fillStyle = "#090909"; ctx.fill();
                 ctx.lineWidth = 4; ctx.strokeStyle = isGloss ? "#f5b800" : "#555"; ctx.stroke();
-
                 ctx.beginPath(); ctx.arc(wx, 54, 22, 0, Math.PI * 2);
                 ctx.fillStyle = isGloss ? "#d4d8de" : "#444"; ctx.fill();
             });
@@ -417,17 +511,15 @@
             const elapsed = baPlaying ? (now - baStart) + baPausedOffset : baPausedOffset;
             const t = (elapsed % 6000) / 6000;
             const wipeX = (0.5 - 0.45 * Math.cos(t * Math.PI * 2)) * baCanvas.width;
-            const w = baCanvas.width; const h = baCanvas.height;
+            const w = baCanvas.width, h = baCanvas.height;
 
             baCtx.clearRect(0, 0, w, h);
-
             const bgAfter = baCtx.createLinearGradient(0, 0, w, h);
             bgAfter.addColorStop(0, "#141208"); bgAfter.addColorStop(1, "#070707");
             baCtx.fillStyle = bgAfter; baCtx.fillRect(0, 0, w, h);
             drawCarSilhouette(baCtx, w, h, true);
 
-            baCtx.save();
-            baCtx.beginPath(); baCtx.rect(0, 0, wipeX, h); baCtx.clip();
+            baCtx.save(); baCtx.beginPath(); baCtx.rect(0, 0, wipeX, h); baCtx.clip();
             const bgBefore = baCtx.createLinearGradient(0, 0, w, h);
             bgBefore.addColorStop(0, "#1b1b1b"); bgBefore.addColorStop(1, "#0d0d0d");
             baCtx.fillStyle = bgBefore; baCtx.fillRect(0, 0, w, h);
@@ -435,9 +527,7 @@
             baCtx.restore();
 
             const beam = baCtx.createLinearGradient(wipeX - 28, 0, wipeX + 28, 0);
-            beam.addColorStop(0, "rgba(245,184,0,0)");
-            beam.addColorStop(0.5, "rgba(245,184,0,0.95)");
-            beam.addColorStop(1, "rgba(245,184,0,0)");
+            beam.addColorStop(0, "rgba(245,184,0,0)"); beam.addColorStop(0.5, "rgba(245,184,0,0.95)"); beam.addColorStop(1, "rgba(245,184,0,0)");
             baCtx.fillStyle = beam; baCtx.fillRect(wipeX - 28, 0, 56, h);
 
             if (baLabel) baLabel.textContent = wipeX < w * 0.5 ? "AFTER CERAMIC GLOSS" : "BEFORE DETAILING";
@@ -446,19 +536,10 @@
 
         function toggleBaVideo() {
             const now = performance.now();
-            if (baPlaying) {
-                baPausedOffset += now - baStart; baPlaying = false;
-                if (baToggleBtn) baToggleBtn.textContent = "Play";
-            } else {
-                baStart = now; baPlaying = true;
-                if (baToggleBtn) baToggleBtn.textContent = "Pause";
-            }
+            if (baPlaying) { baPausedOffset += now - baStart; baPlaying = false; if (baToggleBtn) baToggleBtn.textContent = "Play"; }
+            else { baStart = now; baPlaying = true; if (baToggleBtn) baToggleBtn.textContent = "Pause"; }
         }
-
-        function restartBaVideo() {
-            baStart = performance.now(); baPausedOffset = 0; baPlaying = true;
-            if (baToggleBtn) baToggleBtn.textContent = "Pause";
-        }
+        function restartBaVideo() { baStart = performance.now(); baPausedOffset = 0; baPlaying = true; if (baToggleBtn) baToggleBtn.textContent = "Pause"; }
         requestAnimationFrame(renderBaVideo);
 
         async function checkServer() {
@@ -466,13 +547,10 @@
             if (!el) return;
             try {
                 const res = await fetch(`${BASE_HOST}/`);
-                if (res.ok) {
-                    el.className = "status-pill status-online";
-                    el.innerHTML = `<span class="status-dot"></span>Server Live`;
-                } else throw new Error();
+                if (res.ok) { el.className = "status-pill status-online"; el.innerHTML = `<span class="status-dot"></span>Server Live`; }
+                else throw new Error();
             } catch {
-                el.className = "status-pill status-offline";
-                el.innerHTML = `<span class="status-dot"></span>Server Offline`;
+                el.className = "status-pill status-offline"; el.innerHTML = `<span class="status-dot"></span>Server Offline`;
             }
         }
 
