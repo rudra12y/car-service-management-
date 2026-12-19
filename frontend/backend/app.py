@@ -1,120 +1,67 @@
-from flask import Flask, request, jsonify
-from flask_cors import CORS
-import sqlite3
 import os
+from flask import Flask, jsonify, request
+from flask_cors import CORS
 
 app = Flask(__name__)
 CORS(app, resources={r"/*": {"origins": "*"}})
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "studio.db")
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "admin@garage.com")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "admin123")
 
-def get_db():
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    return conn
+BOOKINGS = [
+    {
+        "id": 1,
+        "customer_name": "Demo Customer",
+        "car_model": "Maruti Dzire",
+        "service": "Periodic Service",
+        "status": "Pending",
+    }
+]
 
-def init_db():
-    conn = get_db()
-    c = conn.cursor()
-    c.execute("""
-        CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            full_name TEXT NOT NULL,
-            email TEXT UNIQUE NOT NULL,
-            phone TEXT NOT NULL,
-            password TEXT NOT NULL,
-            role TEXT DEFAULT 'customer'
-        )
-    """)
-    c.execute("""
-        CREATE TABLE IF NOT EXISTS bookings (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            customer_name TEXT NOT NULL,
-            email TEXT,
-            phone TEXT NOT NULL,
-            car_model TEXT NOT NULL,
-            service_type TEXT NOT NULL,
-            service_date TEXT NOT NULL,
-            status TEXT DEFAULT 'Pending'
-        )
-    """)
-    c.execute("SELECT * FROM users WHERE email = ?", ("admin@garage.com",))
-    if not c.fetchone():
-        c.execute(
-            "INSERT INTO users (full_name, email, phone, password, role) VALUES (?, ?, ?, ?, ?)",
-            ("Studio Admin", "admin@garage.com", "7984651607", "admin123", "admin")
-        )
-    conn.commit()
-    conn.close()
 
-init_db()
+@app.get("/")
+@app.get("/api/health")
+def health():
+    return jsonify({"status": "ok", "service": "automotiv-backend"}), 200
 
-@app.route("/", methods=["GET"])
-def home():
-    return jsonify({"status": "Automotiv Studio Bardoli Backend is Live!"})
 
-@app.route("/api/signup", methods=["POST"])
-def signup():
-    data = request.json
-    try:
-        conn = get_db()
-        conn.execute(
-            "INSERT INTO users (full_name, email, phone, password, role) VALUES (?, ?, ?, ?, 'customer')",
-            (data["full_name"], data["email"], data["phone"], data["password"])
-        )
-        conn.commit()
-        conn.close()
-        return jsonify({"message": "Account created successfully!"}), 201
-    except sqlite3.IntegrityError:
-        return jsonify({"error": "Email already registered!"}), 400
-
-@app.route("/api/login", methods=["POST"])
+@app.post("/api/login")
 def login():
-    data = request.json
-    conn = get_db()
-    user = conn.execute(
-        "SELECT * FROM users WHERE email = ? AND password = ?",
-        (data["email"], data["password"])
-    ).fetchone()
-    conn.close()
-    if user:
-        return jsonify({
-            "message": "Login successful",
-            "user": {
-                "id": user["id"],
-                "full_name": user["full_name"],
-                "email": user["email"],
-                "phone": user["phone"],
-                "role": user["role"]
-            }
-        })
-    return jsonify({"error": "Invalid email or password"}), 401
+    data = request.get_json(silent=True) or {}
+    email = (data.get("email") or "").strip().lower()
+    password = data.get("password") or ""
+    if email == ADMIN_EMAIL.lower() and password == ADMIN_PASSWORD:
+        return jsonify({"ok": True, "role": "admin", "email": ADMIN_EMAIL}), 200
+    return jsonify({"ok": False, "message": "Invalid credentials"}), 401
 
-@app.route("/api/bookings", methods=["GET", "POST"])
-def handle_bookings():
-    conn = get_db()
-    if request.method == "POST":
-        data = request.json
-        conn.execute(
-            "INSERT INTO bookings (customer_name, email, phone, car_model, service_type, service_date, status) VALUES (?, ?, ?, ?, ?, ?, 'Pending')",
-            (data["customer_name"], data.get("email", ""), data["phone"], data["car_model"], data["service_type"], data["service_date"])
-        )
-        conn.commit()
-        conn.close()
-        return jsonify({"message": "Booking confirmed!"}), 201
 
-    rows = conn.execute("SELECT * FROM bookings ORDER BY id DESC").fetchall()
-    conn.close()
-    return jsonify([dict(row) for row in rows])
+@app.get("/api/bookings")
+def get_bookings():
+    return jsonify(BOOKINGS), 200
 
-@app.route("/api/bookings/<int:booking_id>", methods=["PUT"])
-def update_booking(booking_id):
-    data = request.json
-    conn = get_db()
-    conn.execute("UPDATE bookings SET status = ? WHERE id = ?", (data["status"], booking_id))
-    conn.commit()
-    conn.close()
-    return jsonify({"message": "Status updated"})
+
+@app.post("/api/bookings")
+def create_booking():
+    data = request.get_json(silent=True) or {}
+    new_id = max((b["id"] for b in BOOKINGS), default=0) + 1
+    booking = {
+        "id": new_id,
+        "customer_name": data.get("customer_name", "Customer"),
+        "car_model": data.get("car_model", "Car"),
+        "service": data.get("service", "General Service"),
+        "status": data.get("status", "Pending"),
+    }
+    BOOKINGS.append(booking)
+    return jsonify(booking), 201
+
+
+@app.delete("/api/bookings/<int:booking_id>")
+def delete_booking(booking_id):
+    global BOOKINGS
+    BOOKINGS = [b for b in BOOKINGS if b["id"] != booking_id]
+    return jsonify({"deleted": booking_id}), 200
+
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    port = int(os.getenv("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=True)
