@@ -17,12 +17,18 @@ def get_db():
     return conn
 
 
+def ensure_column(conn, table, column, col_type):
+    cols = [r["name"] for r in conn.execute(f"PRAGMA table_info({table})").fetchall()]
+    if column not in cols:
+        conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {col_type}")
+
+
 def init_db():
     with get_db() as conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
+                name TEXT NOT NULL DEFAULT 'User',
                 email TEXT UNIQUE NOT NULL,
                 password TEXT NOT NULL,
                 role TEXT DEFAULT 'user'
@@ -40,6 +46,11 @@ def init_db():
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
+        # Auto-migrate missing columns if old DB exists
+        ensure_column(conn, "users", "name", "TEXT DEFAULT 'User'")
+        ensure_column(conn, "bookings", "phone", "TEXT DEFAULT ''")
+        ensure_column(conn, "bookings", "booking_date", "TEXT DEFAULT ''")
+
         conn.execute(
             "INSERT OR IGNORE INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
             ("Admin", ADMIN_EMAIL, ADMIN_PASSWORD, "admin"),
