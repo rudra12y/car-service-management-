@@ -43,7 +43,7 @@
             </div>
         </div>
         <div class="hero-right" data-aos="fade-left">
-            <img src="assets/ppf.jpg" alt="Automotiv Bardoli Studio">
+            <img src="assets/ppf.jpg" alt="Automotiv Bardoli Studio" onerror="this.style.display='none'">
         </div>
     </section>
 
@@ -284,6 +284,14 @@
             ? "http://127.0.0.1:5000"
             : "https://car-service-management-backend.onrender.com";
         const API_URL = `${BASE_HOST}/api/bookings`;
+
+        document.querySelectorAll("#servicesGrid .srv-img-box img").forEach((img) => {
+            img.addEventListener("error", () => {
+                const box = img.parentElement;
+                const label = img.alt || "Service";
+                box.innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;background:linear-gradient(135deg,#1a1608,#0d0d0d);color:#f5b800;font-weight:800;font-size:12px;letter-spacing:0.5px;">${label}</div>`;
+            });
+        });
 
         function filterServices(cat, btn) {
             document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
