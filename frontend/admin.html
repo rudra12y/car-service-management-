@@ -1,272 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin CMS - Automotiv Bardoli</title>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
-        body { background: #050505; color: #fff; min-height: 100vh; }
-        h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.4px; }
-
-        .topbar { background: #0a0a0a; border-bottom: 1px solid #1f1f1f; padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 100; }
-        .logo { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 900; color: #fff; text-decoration: none; }
-        .logo span { background: #f5b800; color: #000; padding: 0 6px; border-radius: 3px; margin-right: 3px; }
-        .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 20px; background: #141414; border: 1px solid #2e2e2e; }
-        .dot { width: 8px; height: 8px; border-radius: 50%; background: #f5b800; }
-        .online .dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
-        .offline .dot { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
-
-        .btn-yellow { background: #f5b800; color: #000; border: none; padding: 8px 15px; border-radius: 5px; font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: none; }
-        .btn-yellow:hover { background: #ffca28; }
-        .btn-outline { background: transparent; color: #fff; border: 1px solid #3a3a3a; padding: 8px 14px; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; }
-        .btn-outline:hover { border-color: #f5b800; color: #f5b800; }
-
-        .container { max-width: 1360px; margin: 0 auto; padding: 28px 5%; }
-        .head-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
-        .head-row h1 { font-size: 38px; line-height: 1; }
-        .head-row h1 span { color: #f5b800; }
-        .head-sub { color: #999; font-size: 13px; margin-top: 6px; }
-
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
-        .stat-card { background: #0f0f0f; border: 1px solid #222; border-radius: 10px; padding: 18px 20px; }
-        .stat-card .label { font-size: 11px; color: #999; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-        .stat-card .val { font-family: 'Barlow Condensed', sans-serif; font-size: 40px; font-weight: 900; color: #f5b800; margin-top: 4px; }
-        .stat-card.green .val { color: #22c55e; }
-        .stat-card.blue .val { color: #38bdf8; }
-
-        .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
-        .search-box { flex: 1; min-width: 220px; background: #121212; border: 1px solid #2b2b2b; color: #fff; padding: 10px 14px; border-radius: 6px; font-size: 13px; }
-        .filter-select { background: #121212; border: 1px solid #2b2b2b; color: #fff; padding: 10px 12px; border-radius: 6px; font-size: 13px; }
-
-        .table-wrap { background: #0d0d0d; border: 1px solid #222; border-radius: 10px; overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; min-width: 820px; }
-        th, td { padding: 13px 14px; border-bottom: 1px solid #1b1b1b; text-align: left; font-size: 13px; }
-        th { background: #151515; color: #f5b800; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800; }
-        tr:hover td { background: rgba(245, 184, 0, 0.04); }
-
-        .badge { display: inline-block; padding: 4px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; }
-        .badge-pending { background: rgba(245, 184, 0, 0.16); color: #f5b800; border: 1px solid rgba(245, 184, 0, 0.4); }
-        .badge-progress { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
-        .badge-completed { background: rgba(34, 197, 94, 0.16); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.4); }
-
-        .status-select { background: #171717; color: #fff; border: 1px solid #333; padding: 6px 8px; border-radius: 5px; font-size: 12px; cursor: pointer; }
-        .btn-del { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); padding: 6px 10px; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer; }
-        .btn-del:hover { background: #ef4444; color: #fff; }
-
-        .empty { text-align: center; padding: 42px 20px; color: #888; font-size: 14px; }
-        .toast { position: fixed; right: 20px; bottom: 20px; background: #161616; border: 1px solid #f5b800; color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; display: none; z-index: 999; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CMS - Automotiv Bardoli</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #111; color: #f5f5f5; padding: 24px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+    .actions { display: flex; align-items: center; gap: 10px; }
+    .badge { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .online { background: #14532d; color: #86efac; }
+    .offline { background: #7f1d1d; color: #fca5a5; }
+    .btn { padding: 8px 14px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 700; }
+    .btn-logout { background: #eab308; color: #111; }
+    .btn-del { background: #ef4444; color: #fff; padding: 6px 12px; border: 0; border-radius: 5px; cursor: pointer; }
+    .stats { display: flex; gap: 16px; margin-bottom: 20px; }
+    .stat-card { background: #1a1a1a; border: 1px solid #2d2d2d; padding: 14px 20px; border-radius: 8px; }
+    .stat-card span { display: block; font-size: 12px; color: #aaa; }
+    .stat-card strong { font-size: 22px; color: #eab308; }
+    table { width: 100%; border-collapse: collapse; background: #1a1a1a; border-radius: 8px; overflow: hidden; }
+    th, td { padding: 12px; border-bottom: 1px solid #2d2d2d; text-align: left; }
+    th { background: #222; color: #eab308; }
+    .empty { text-align: center; padding: 24px; color: #888; }
+  </style>
 </head>
 <body>
-    <header class="topbar">
-        <a href="index.html" class="logo"><span>AUTO</span>MOTIV ADMIN</a>
-        <div class="top-right">
-            <span class="status-pill" id="apiStatus"><span class="dot"></span>Checking API...</span>
-            <span id="adminName" style="font-size:12px;color:#f5b800;font-weight:700;"></span>
-            <a href="index.html" class="btn-outline">View Site</a>
-            <button class="btn-yellow" onclick="logout()">Logout</button>
-        </div>
-    </header>
+  <div class="top">
+    <h2>Automotiv Admin CMS</h2>
+    <div class="actions">
+      <span id="apiBadge" class="badge offline">Server Offline</span>
+      <button class="btn btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
 
-    <main class="container">
-        <div class="head-row">
-            <div>
-                <h1>BOOKINGS <span>DASHBOARD</span></h1>
-                <p class="head-sub">Manage all Damdod Road, Bardoli studio appointments in real time.</p>
-            </div>
-            <button class="btn-yellow" onclick="loadBookings()">↻ Refresh Bookings</button>
-        </div>
+  <div class="stats">
+    <div class="stat-card">
+      <span>Total Bookings</span>
+      <strong id="totalCount">0</strong>
+    </div>
+  </div>
 
-        <section class="stats-grid">
-            <div class="stat-card"><div class="label">Total Bookings</div><div class="val" id="statTotal">0</div></div>
-            <div class="stat-card"><div class="label">Pending</div><div class="val" id="statPending">0</div></div>
-            <div class="stat-card blue"><div class="label">In Progress</div><div class="val" id="statProgress">0</div></div>
-            <div class="stat-card green"><div class="label">Completed</div><div class="val" id="statCompleted">0</div></div>
-        </section>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Car Model</th>
+        <th>Service</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="bookingsBody">
+      <tr><td colspan="6" class="empty">Loading bookings...</td></tr>
+    </tbody>
+  </table>
 
-        <div class="toolbar">
-            <input type="text" id="searchInput" class="search-box" placeholder="Search by name, phone, car model, or service..." oninput="renderTable()">
-            <select id="statusFilter" class="filter-select" onchange="renderTable()">
-                <option value="all">All Status</option>
-                <option value="Pending">Pending</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Completed">Completed</option>
-            </select>
-        </div>
+  <script>
+    // Admin guard
+    const role = localStorage.getItem("role");
+    const isAdmin = localStorage.getItem("automotiv_admin") === "1" || role === "admin";
+    if (!isAdmin) {
+      alert("Admin access required! Please login with an admin account.");
+      window.location.href = "./login.html";
+    }
 
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>#ID</th>
-                        <th>Customer</th>
-                        <th>Phone</th>
-                        <th>Car Model</th>
-                        <th>Service</th>
-                        <th>Date</th>
-                        <th>Status</th>
-                        <th>Update</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="bookingsBody">
-                    <tr><td colspan="9" class="empty">Loading bookings...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </main>
+    const BASE_HOST = "https://car-service-management.onrender.com";
+    const API_URL = `${BASE_HOST}/api/bookings`;
+    let allBookings = [];
 
-    <div class="toast" id="toast"></div>
+    function logout() {
+      localStorage.removeItem("automotiv_admin");
+      localStorage.removeItem("role");
+      localStorage.removeItem("user");
+      window.location.href = "./login.html";
+    }
 
-    <script>
-        const BASE_HOST = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
-            ? "http://127.0.0.1:5000"
-            : "https://car-service-management-backend.onrender.com";
-        const API_URL = `${BASE_HOST}/api/bookings`;
+    function setBadge(online) {
+      const el = document.getElementById("apiBadge");
+      el.textContent = online ? "Server Online" : "Server Offline";
+      el.className = `badge ${online ? "online" : "offline"}`;
+    }
 
-        const currentUser = JSON.parse(localStorage.getItem("studioUser"));
-        if (!currentUser || currentUser.role !== "admin") {
-            alert("Admin access required! Please login with an admin account.");
-            window.location.href = "login.html";
-        } else {
-            document.getElementById("adminName").textContent = `Admin: ${currentUser.full_name}`;
-        }
+    function updateStats() {
+      document.getElementById("totalCount").textContent = allBookings.length;
+    }
 
-        let allBookings = [];
+    function renderTable() {
+      const body = document.getElementById("bookingsBody");
+      if (!allBookings.length) {
+        body.innerHTML = `<tr><td colspan="6" class="empty">No bookings yet.</td></tr>`;
+        return;
+      }
+      body.innerHTML = allBookings.map(b => `
+        <tr>
+          <td>#${b.id}</td>
+          <td>${b.customer_name || "-"}</td>
+          <td>${b.car_model || "-"}</td>
+          <td>${b.service || "-"}</td>
+          <td>${b.status || "Pending"}</td>
+          <td><button class="btn-del" onclick="deleteBooking(${b.id})">Delete</button></td>
+        </tr>
+      `).join("");
+    }
 
-        function showToast(msg) {
-            const t = document.getElementById("toast");
-            t.textContent = msg;
-            t.style.display = "block";
-            setTimeout(() => { t.style.display = "none"; }, 2600);
-        }
+    async function checkApi() {
+      try {
+        const res = await fetch(`${BASE_HOST}/api/health`);
+        setBadge(res.ok);
+      } catch {
+        setBadge(false);
+      }
+    }
 
-        function logout() {
-            localStorage.removeItem("studioUser");
-            window.location.href = "login.html";
-        }
+    async function loadBookings() {
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error();
+        allBookings = await res.json();
+        setBadge(true);
+        updateStats();
+        renderTable();
+      } catch {
+        setBadge(false);
+      }
+    }
 
-        function statusBadgeClass(status) {
-            const s = (status || "Pending").toLowerCase();
-            if (s.includes("complete")) return "badge-completed";
-            if (s.includes("progress")) return "badge-progress";
-            return "badge-pending";
-        }
+    async function deleteBooking(id) {
+      if (!confirm(`Booking #${id} delete karna hai?`)) return;
+      try {
+        const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+        if (!res.ok) throw new Error();
+        allBookings = allBookings.filter(b => b.id !== id);
+        updateStats();
+        renderTable();
+      } catch {
+        alert("Delete failed. Backend DELETE route check karein.");
+      }
+    }
 
-        async function checkApi() {
-            const el = document.getElementById("apiStatus");
-            try {
-                const res = await fetch(`${BASE_HOST}/`);
-                if (res.ok) {
-                    el.className = "status-pill online";
-                    el.innerHTML = `<span class="dot"></span>API Live`;
-                } else throw new Error();
-            } catch {
-                el.className = "status-pill offline";
-                el.innerHTML = `<span class="dot"></span>API Offline`;
-            }
-        }
-
-        async function loadBookings() {
-            const body = document.getElementById("bookingsBody");
-            body.innerHTML = `<tr><td colspan="9" class="empty">Loading bookings...</td></tr>`;
-            try {
-                const res = await fetch(API_URL);
-                if (!res.ok) throw new Error("Fetch failed");
-                const data = await res.json();
-                allBookings = Array.isArray(data) ? data : (data.bookings || []);
-                updateStats();
-                renderTable();
-            } catch {
-                body.innerHTML = `<tr><td colspan="9" class="empty">Backend server offline ya waking up. 30 second baad Refresh dabayein.</td></tr>`;
-            }
-        }
-
-        function updateStats() {
-            document.getElementById("statTotal").textContent = allBookings.length;
-            document.getElementById("statPending").textContent = allBookings.filter(b => (b.status || "Pending").toLowerCase() === "pending").length;
-            document.getElementById("statProgress").textContent = allBookings.filter(b => (b.status || "").toLowerCase().includes("progress")).length;
-            document.getElementById("statCompleted").textContent = allBookings.filter(b => (b.status || "").toLowerCase().includes("complete")).length;
-        }
-
-        function renderTable() {
-            const q = document.getElementById("searchInput").value.trim().toLowerCase();
-            const f = document.getElementById("statusFilter").value;
-            const body = document.getElementById("bookingsBody");
-
-            const filtered = allBookings.filter(b => {
-                const st = b.status || "Pending";
-                const matchStatus = f === "all" || st === f;
-                const hay = `${b.customer_name || ""} ${b.phone || ""} ${b.car_model || ""} ${b.service_type || ""} ${b.email || ""}`.toLowerCase();
-                return matchStatus && hay.includes(q);
-            });
-
-            if (!filtered.length) {
-                body.innerHTML = `<tr><td colspan="9" class="empty">Koi booking nahi mili.</td></tr>`;
-                return;
-            }
-
-            body.innerHTML = filtered.map(b => {
-                const st = b.status || "Pending";
-                return `
-                    <tr>
-                        <td>#${b.id ?? "-"}</td>
-                        <td><strong>${b.customer_name || "-"}</strong><br><small style="color:#888;">${b.email || ""}</small></td>
-                        <td>${b.phone || "-"}</td>
-                        <td>${b.car_model || "-"}</td>
-                        <td>${b.service_type || "-"}</td>
-                        <td>${b.service_date || "-"}</td>
-                        <td><span class="badge ${statusBadgeClass(st)}">${st}</span></td>
-                        <td>
-                            <select class="status-select" onchange="updateStatus(${b.id}, this.value)">
-                                <option value="Pending" ${st === "Pending" ? "selected" : ""}>Pending</option>
-                                <option value="In Progress" ${st === "In Progress" ? "selected" : ""}>In Progress</option>
-                                <option value="Completed" ${st === "Completed" ? "selected" : ""}>Completed</option>
-                            </select>
-                        </td>
-                        <td><button class="btn-del" onclick="deleteBooking(${b.id})">Delete</button></td>
-                    </tr>
-                `;
-            }).join("");
-        }
-
-        async function updateStatus(id, newStatus) {
-            try {
-                const res = await fetch(`${API_URL}/${id}`, {
-                    method: "PUT",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ status: newStatus })
-                });
-                if (!res.ok) throw new Error();
-                const item = allBookings.find(b => b.id === id);
-                if (item) item.status = newStatus;
-                updateStats();
-                renderTable();
-                showToast(`Booking #${id} updated to ${newStatus}`);
-            } catch {
-                showToast("Status update failed. Backend PUT route check karein.");
-            }
-        }
-
-        async function deleteBooking(id) {
-            if (!confirm(`Booking #${id} delete karna hai?`)) return;
-            try {
-                const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
-                if (!res.ok) throw new Error();
-                allBookings = allBookings.filter(b => b.id !== id);
-                updateStats();
-                renderTable();
-                showToast(`Booking #${id} deleted`);
-            } catch {
-                showToast("Delete failed. Backend DELETE route check karein.");
-            }
-        }
-
-        checkApi();
-        loadBookings();
-    </script>
+    checkApi();
+    loadBookings();
+  </script>
 </body>
 </html>
